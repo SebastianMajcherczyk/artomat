@@ -1154,4 +1154,40 @@ export const projects = [
       },
     ],
   },
+  {
+    id: 43,
+    title: "Restauracja Indyjska",
+    slug: "restauracja-indyjska",
+    thumbnails: [path + "/Restauracja_Indyjska/RestauracjaIndyjska_thumb.webp"],
+    media: [
+      {
+        id: 1,
+        type: "video",
+        src: path + "/Restauracja_Indyjska/RestauracjaIndyjska_video_1.mp4",
+      },
+      {
+        id: 2,
+        type: "video",
+        src: path + "/Restauracja_Indyjska/RestauracjaIndyjska_video_2.mp4",
+      },
+      {
+        id: 3,
+        type: "image",
+        src: path + "/Restauracja_Indyjska/RestauracjaIndyjska_1.webp",
+        alt: "Druk ścienny UV w trakcie realizacji – dekoracyjne łuki z widokiem na Tadż Mahal i palmy nad siedziskami w restauracji indyjskiej",
+      },
+      {
+        id: 4,
+        type: "image",
+        src: path + "/Restauracja_Indyjska/RestauracjaIndyjska_2.webp",
+        alt: "Zbliżenie na drukowany mural – orientalne łuki z palmami i fragmentem Tadż Mahal na czarnej ścianie restauracji",
+      },
+      {
+        id: 5,
+        type: "image",
+        src: path + "/Restauracja_Indyjska/RestauracjaIndyjska_3.webp",
+        alt: "Gotowy druk ścienny UV – trzy ozdobne łuki z motywem Tadż Mahal i palm w aranżacji restauracji indyjskiej",
+      },
+    ],
+  },
 ];
