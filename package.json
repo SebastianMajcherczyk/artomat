@@ -25,6 +25,7 @@
   "scripts": {
     "start": "react-scripts start",
     "purgecss": "purgecss --config purgecss.config.js --out ./dist/css/",
+    "prebuild": "node scripts/generate-og-images.js",
     "build": "react-scripts build",
     "postbuild": "node scripts/prerender.js",
     "test": "react-scripts test",
@@ -52,6 +53,7 @@
     "@babel/plugin-proposal-private-property-in-object": "^7.21.11",
     "playwright": "1.48",
     "purgecss": "^6.0.0",
-    "sass": "^1.93.2"
+    "sass": "^1.93.2",
+    "sharp": "^0.35.5"
   }
 }

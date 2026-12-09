@@ -37,17 +37,35 @@ const STATIC_ROUTES = [
   "/inspiracje",
 ];
 
-// Każda realizacja z Gallery-data.js dostaje własny prerenderowany plik
+// Każda realizacja z Gallery-data.js (widoczna czy nie - patrz pole
+// "visible" obok "slug" w każdym wpisie) dostaje własny prerenderowany plik
 // (/gallery/<slug>/), dzięki czemu link do konkretnej realizacji działa od
 // razu, a robot widzi jej tytuł i treść bez uruchamiania JavaScriptu.
+// visible:false oznacza "niewylistowane", nie "usunięte": taka realizacja
+// znika z siatki miniatur i z sitemap (patrz addProjectsToSitemap niżej,
+// korzysta z osobnej, przefiltrowanej listy) i dostaje noindex (patrz
+// GalleryV2Page.jsx), ale kto ma bezpośredni link do jej /gallery/<slug>/
+// (np. wysłany wcześniej klientowi), nadal go otworzy - stąd TEN plik wciąż
+// dostaje prerenderowaną stronę dla WSZYSTKICH realizacji, bez filtrowania.
+// Prawdziwe usunięcie realizacji to usunięcie jej wpisu z Gallery-data.js,
+// nie ustawienie visible:false. Ten skrypt czyta Gallery-data.js jako czysty
+// tekst (bez transpilacji ESM), więc "visible" wyciągamy tym samym regexem,
+// co "slug" - oba pola muszą zostać sąsiadującymi liniami w każdym wpisie.
 const GALLERY_DATA_PATH = path.join(
   __dirname, "..", "src", "components", "Gallery", "Gallery-data.js",
 );
-const projectRoutes = [
+const projectEntries = [
   ...fs
     .readFileSync(GALLERY_DATA_PATH, "utf8")
-    .matchAll(/^\s*slug:\s*"([^"]+)"/gm),
-].map((m) => `/gallery/${m[1]}`);
+    .matchAll(/slug:\s*"([^"]+)",\s*\r?\n\s*visible:\s*(true|false)/g),
+].map((m) => ({ slug: m[1], visible: m[2] !== "false" }));
+
+const projectRoutes = projectEntries.map((p) => `/gallery/${p.slug}`);
+// Tylko widoczne realizacje trafiają do sitemap - to jest "nie promujemy
+// tego do wyszukiwarek", osobne od tego, czy strona w ogóle istnieje.
+const sitemapProjectRoutes = projectEntries
+  .filter((p) => p.visible)
+  .map((p) => `/gallery/${p.slug}`);
 
 const ROUTES = [...STATIC_ROUTES, ...projectRoutes];
 
@@ -178,7 +196,7 @@ async function prerender() {
     server.close();
   }
 
-  addProjectsToSitemap(projectRoutes);
+  addProjectsToSitemap(sitemapProjectRoutes);
 }
 
 // Sitemapa w build/ powstaje z public/sitemap.xml; dopisujemy tu adresy

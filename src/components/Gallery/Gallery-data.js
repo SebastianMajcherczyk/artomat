@@ -5,7 +5,9 @@ export const projects = [
     id: 1,
     title: "Bulaj",
     slug: "bulaj",
+    visible: true,
     thumbnails: [path + "/Bulaj/Druk-scienny-Bulaj-thumb2.webp"],
+    OG: null,
     media: [
       {
         id: 1,
@@ -31,7 +33,9 @@ export const projects = [
     id: 2,
     title: "Pirat",
     slug: "pirat",
+    visible: true,
     thumbnails: [path + "/Pirat/Druk-scienny-Pirat-thumb.webp"],
+    OG: null,
     media: [
       {
         id: 1,
@@ -68,7 +72,9 @@ export const projects = [
     id: 3,
     title: "Księżyc",
     slug: "ksiezyc",
+    visible: true,
     thumbnails: [path + "/Ksiezyc/Moon_thumb.webp"],
+    OG: null,
     media: [
       { id: 1, type: "image", src: path + "/Ksiezyc/Moon_pict1.jpg" },
       { id: 2, type: "video", src: path + "/Ksiezyc/Moon_video1.mp4" },
@@ -79,7 +85,9 @@ export const projects = [
     id: 4,
     title: "Madoka Kaname",
     slug: "madoka-kaname",
+    visible: true,
     thumbnails: [path + "/Madoka/Druk-scienny-Madoka-thumb.webp"],
+    OG: null,
     media: [
       {
         id: 1,
@@ -109,7 +117,9 @@ export const projects = [
     id: 5,
     title: "Symfonia",
     slug: "symfonia",
+    visible: true,
     thumbnails: [path + "/Symfonia/Druk-scienny-Symfonia-thumb2.webp"],
+    OG: null,
     media: [
       {
         id: 1,
@@ -133,7 +143,9 @@ export const projects = [
     id: 6,
     title: "Wieloryb",
     slug: "wieloryb",
+    visible: true,
     thumbnails: [path + "/Wieloryb/wieloryb-thumb.webp"],
+    OG: null,
     media: [
       {
         type: "image",
@@ -153,7 +165,9 @@ export const projects = [
     id: 7,
     title: "Frida&Kora",
     slug: "frida-i-kora",
+    visible: true,
     thumbnails: [path + "/Frida&Kora/Druk-scienny-Realizacje-Frida-thumb.webp"],
+    OG: null,
     media: [
       {
         id: 1,
@@ -187,7 +201,9 @@ export const projects = [
     id: 8,
     title: "Krakowska Szkoła Tańca",
     slug: "krakowska-szkola-tanca",
+    visible: false,
     thumbnails: [path + "/KST/KST-thumb.webp"],
+    OG: null,
     media: [
       {
         id: 1,
@@ -205,7 +221,9 @@ export const projects = [
     id: 9,
     title: "Octagon",
     slug: "octagon",
+    visible: true,
     thumbnails: [path + "/Octagon/octagon-thumb2.webp"],
+    OG: null,
     media: [
       {
         id: 1,
@@ -228,7 +246,9 @@ export const projects = [
     id: 10,
     title: "Las",
     slug: "las",
+    visible: true,
     thumbnails: [path + "/Las/Druk-scienny-Las-thumb.webp"],
+    OG: null,
     media: [
       {
         id: 1,
@@ -251,7 +271,9 @@ export const projects = [
     id: 11,
     title: "KZ Studio Projekt ",
     slug: "kz-studio-projekt",
+    visible: true,
     thumbnails: [path + "/KZ/Druk-scienny-KZ-thumb.webp"],
+    OG: null,
     media: [
       {
         id: 1,
@@ -269,7 +291,9 @@ export const projects = [
     id: 12,
     title: "Artformer ",
     slug: "artformer",
+    visible: true,
     thumbnails: [path + "/Artformer/Druk-scienny-Artformer-thumb.webp"],
+    OG: null,
     media: [
       {
         id: 1,
@@ -297,7 +321,9 @@ export const projects = [
     id: 13,
     title: "Mountain",
     slug: "mountain",
+    visible: true,
     thumbnails: [path + "/Mountain/Druk-scienny-Mountain-thumb.webp"],
+    OG: null,
     media: [
       {
         id: 1,
@@ -325,7 +351,9 @@ export const projects = [
     id: 14,
     title: "Empire of coctails",
     slug: "empire-of-coctails",
+    visible: true,
     thumbnails: [path + "/Empire/Druk-scienny-empire-thumb.webp"],
+    OG: null,
     media: [
       {
         id: 1,
@@ -368,7 +396,9 @@ export const projects = [
     id: 15,
     title: "Torkel Korling",
     slug: "torkel-korling",
+    visible: true,
     thumbnails: [path + "/Korling/Druk-scienny-Korling-thumb.webp"],
+    OG: null,
     media: [
       {
         id: 1,
@@ -386,7 +416,9 @@ export const projects = [
     id: 16,
     title: "Dzungla Gym",
     slug: "dzungla-gym",
+    visible: true,
     thumbnails: [path + "/DzunglaGym/Druk-scienny-Dzungla-thumb.webp"],
+    OG: null,
     media: [
       {
         id: 1,
@@ -424,7 +456,9 @@ export const projects = [
     id: 17,
     title: "Ukryte drzwi",
     slug: "ukryte-drzwi",
+    visible: true,
     thumbnails: [path + "/Hidden_doors/Druk-scienny-Hidden-doors-thumb.webp"],
+    OG: null,
     media: [
       {
         id: 1,
@@ -447,7 +481,9 @@ export const projects = [
     id: 18,
     title: "Morskie Oko",
     slug: "morskie-oko",
+    visible: true,
     thumbnails: [path + "/Morskie_oko/Morskie-Oko-thumb.webp"],
+    OG: null,
     media: [
       {
         id: 1,
@@ -465,7 +501,9 @@ export const projects = [
     id: 19,
     title: "World Map",
     slug: "world-map",
+    visible: true,
     thumbnails: [path + "/WorldMap/World-map-thumb.webp"],
+    OG: null,
     media: [
       {
         id: 1,
@@ -488,7 +526,9 @@ export const projects = [
     id: 20,
     title: "Highway Automotive",
     slug: "highway-automotive",
+    visible: true,
     thumbnails: [path + "/Highway_Automotive/Thumb.webp"],
+    OG: null,
     media: [
       {
         id: 1,
@@ -506,7 +546,9 @@ export const projects = [
     id: 21,
     title: "sklepopon.com",
     slug: "sklepopon-com",
+    visible: true,
     thumbnails: [path + "/Sklep_opon/sklepopon_thumb.webp"],
+    OG: null,
     media: [
       {
         id: 1,
@@ -534,7 +576,9 @@ export const projects = [
     id: 22,
     title: "Witnica",
     slug: "witnica",
+    visible: true,
     thumbnails: [path + "/Witnica/Thumb.webp"],
+    OG: null,
     media: [
       {
         id: 1,
@@ -567,7 +611,9 @@ export const projects = [
     id: 23,
     title: "Monet",
     slug: "monet",
+    visible: true,
     thumbnails: [path + "/Monet/Thumb.webp"],
+    OG: null,
     media: [
       {
         id: 1,
@@ -600,7 +646,9 @@ export const projects = [
     id: 24,
     title: "Ratatuj",
     slug: "ratatuj",
+    visible: true,
     thumbnails: [path + "/Ratatuj/Thumb.webp"],
+    OG: null,
     media: [
       {
         id: 1,
@@ -623,7 +671,9 @@ export const projects = [
     id: 25,
     title: "Mapa Europy",
     slug: "mapa-europy",
+    visible: true,
     thumbnails: [path + "/Gwizdek/Gwizdek_thumb.webp"],
+    OG: null,
     media: [
       {
         id: 1,
@@ -641,7 +691,9 @@ export const projects = [
     id: 26,
     title: "Restauracja Noah",
     slug: "restauracja-noah",
+    visible: true,
     thumbnails: [path + "/Noah/Noah_thumb.webp"],
+    OG: null,
     media: [
       {
         id: 1,
@@ -669,7 +721,9 @@ export const projects = [
     id: 27,
     title: "Classic Rock Club",
     slug: "classic-rock-club",
+    visible: true,
     thumbnails: [path + "/Classic_Rock_Club/Ozzy_thumb.webp"],
+    OG: null,
     media: [
       {
         id: 1,
@@ -692,7 +746,9 @@ export const projects = [
     id: 28,
     title: "Chochołowska Zohylina",
     slug: "chocholowska-zohylina",
+    visible: true,
     thumbnails: [path + "/Zohylina/Zohylina_thumb.webp"],
+    OG: null,
     media: [
       {
         id: 1,
@@ -725,7 +781,9 @@ export const projects = [
     id: 29,
     title: "Toyota",
     slug: "toyota",
+    visible: true,
     thumbnails: [path + "/Toyota/Toyota_thumb.webp"],
+    OG: null,
     media: [
       {
         id: 1,
@@ -754,7 +812,9 @@ export const projects = [
     id: 30,
     title: "Polonia Bytom",
     slug: "polonia-bytom",
+    visible: true,
     thumbnails: [path + "/Polonia_Bytom/Polonia_thumb.webp"],
+    OG: null,
     media: [
       {
         id: 1,
@@ -807,7 +867,9 @@ export const projects = [
     id: 31,
     title: "Kontakt.io",
     slug: "kontakt-io",
+    visible: true,
     thumbnails: [path + "/Kontakt_io/Kontakt_thumb.webp"],
+    OG: null,
     media: [
       {
         id: 1,
@@ -830,7 +892,9 @@ export const projects = [
     id: 32,
     title: "Restauracja Scavolina",
     slug: "restauracja-scavolina",
+    visible: true,
     thumbnails: [path + "/Scavolina/Scavolina_thumb.webp"],
+    OG: null,
     media: [
       {
         id: 1,
@@ -853,7 +917,9 @@ export const projects = [
     id: 33,
     title: "SP nr 3 w Mikołowie",
     slug: "sp-nr-3-w-mikolowie",
+    visible: true,
     thumbnails: [path + "/SP3_Mikolow/SP3_thumb.webp"],
+    OG: null,
     media: [
       {
         id: 1,
@@ -871,7 +937,9 @@ export const projects = [
     id: 34,
     title: "Frozen District",
     slug: "frozen-district",
+    visible: true,
     thumbnails: [path + "/Frozen_District/Frozen_thumb.webp"],
+    OG: null,
     media: [
       {
         id: 1,
@@ -894,7 +962,9 @@ export const projects = [
     id: 35,
     title: "AbbVie",
     slug: "abbvie",
+    visible: true,
     thumbnails: [path + "/AbbVie/AbbVie_thumb.webp"],
+    OG: null,
     media: [
       {
         id: 1,
@@ -922,7 +992,9 @@ export const projects = [
     id: 36,
     title: "Zespół Jednostek Edukacyjnych",
     slug: "zespol-jednostek-edukacyjnych",
+    visible: true,
     thumbnails: [path + "/ZJEWM/ZJEWM_thumb.webp"],
+    OG: null,
     media: [
       {
         id: 1,
@@ -965,7 +1037,9 @@ export const projects = [
     id: 37,
     title: "SP w Sance",
     slug: "sp-w-sance",
+    visible: true,
     thumbnails: [path + "/SP_Sanka/Sanka_thumb.webp"],
+    OG: null,
     media: [
       {
         id: 1,
@@ -993,7 +1067,9 @@ export const projects = [
     id: 38,
     title: "Amea",
     slug: "amea",
+    visible: true,
     thumbnails: [path + "/Amea/Amea_thumb.webp"],
+    OG: null,
     media: [
       {
         id: 1,
@@ -1016,7 +1092,9 @@ export const projects = [
     id: 39,
     title: "Familok",
     slug: "familok",
+    visible: true,
     thumbnails: [path + "/Familok/Familok_thumb.webp"],
+    OG: null,
     media: [
       {
         id: 1,
@@ -1039,7 +1117,9 @@ export const projects = [
     id: 40,
     title: "Projmes",
     slug: "projmes",
+    visible: true,
     thumbnails: [path + "/Projmes/projmes_thumb.webp"],
+    OG: null,
     media: [
       {
         id: 1,
@@ -1067,7 +1147,9 @@ export const projects = [
     id: 41,
     title: "Krakow Airport Hotel",
     slug: "krakow-airport-hotel",
+    visible: true,
     thumbnails: [path + "/Krakow_Airport_Hotel/Krakow_Airport_thumb.webp"],
+    OG: path + "/Krakow_Airport_Hotel/Krakow_Airport_OG.webp",
     media: [
       {
         id: 1,
@@ -1105,7 +1187,9 @@ export const projects = [
     id: 42,
     title: "ZPUE Włoszczowa",
     slug: "zpue-wloszczowa",
+    visible: true,
     thumbnails: [path + "/ZPUE_Wloszczowa/ZPUE_thumb.webp"],
+    OG: null,
     media: [
       {
         id: 1,
@@ -1158,7 +1242,9 @@ export const projects = [
     id: 43,
     title: "Restauracja Indyjska",
     slug: "restauracja-indyjska",
+    visible: true,
     thumbnails: [path + "/Restauracja_Indyjska/RestauracjaIndyjska_thumb.webp"],
+    OG: path + "/Restauracja_Indyjska/RestauracjaIndyjska_3.webp",
     media: [
       {
         id: 1,
@@ -1191,3 +1277,24 @@ export const projects = [
     ],
   },
 ];
+
+// Realizacje z visible:false są ukrywane bez usuwania danych/plików -
+// wygodne do wycofywania najstarszych/najmniej atrakcyjnych zdjęć bez
+// tracenia historii. Podgląd na stronie głównej (Gallery.jsx/MediaGallery.jsx)
+// i pełna galeria (GalleryV2Page.jsx/GalleryV2.jsx) powinny korzystać z
+// TEGO eksportu, nie z surowego "projects" - inaczej ukryta realizacja
+// nadal pojawi się w siatce miniatur. scripts/prerender.js czyta ten plik
+// jako czysty tekst (osobny proces Node, bez transpilacji ESM/JSX), więc
+// NIE korzysta z tego eksportu wprost - zamiast tego ma własną, równoległą
+// logikę filtrowania po polu "visible" wyciąganym regexem; zmieniając nazwę
+// pola tutaj, zaktualizuj też ten regex w prerender.js.
+export const visibleProjects = projects.filter((project) => project.visible);
+
+// Pole "OG" (null domyślnie) to opcjonalna ręcznie dobrana grafika pod udostępnianie
+// w social media (Discord/Facebook/itd.) - link do dedykowanej grafiki albo do
+// jednego z istniejących zdjęć z "media" tej samej realizacji. Dopóki OG jest
+// null, scripts/generate-og-images.js bierze zamiast tego "thumbnails[0]" jako
+// źródło. W obu przypadkach ten skrypt sam dba o docelowy rozmiar 1200x630
+// (dociąga rozmytym tłem, jeśli źródło nie jest wystarczająco szerokie) -
+// wystarczy wskazać SAMO zdjęcie, nie trzeba przygotowywać gotowej grafiki
+// 1200x630 (choć można, jeśli już taka gotowa istnieje).

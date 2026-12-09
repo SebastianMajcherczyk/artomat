@@ -4,7 +4,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import { Footer } from "../components/Footer/Footer";
 import GalleryV2 from "../components/GalleryV2/GalleryV2";
 import SubpageLinks from "../components/SubpageLinks/SubpageLinks";
-import { projects } from "../components/Gallery/Gallery-data";
+import { projects, visibleProjects } from "../components/Gallery/Gallery-data";
 
 const BASE_TITLE = "Realizacje druku ściennego UV - Loftprint";
 const BASE_DESCRIPTION =
@@ -13,6 +13,9 @@ const BASE_DESCRIPTION =
 export default function GalleryV2Page() {
   const { slug } = useParams();
   const navigate = useNavigate();
+  // Pełna lista (nie visibleProjects) - realizacja z visible:false ma być
+  // nadal otwieralna po bezpośrednim linku (np. wcześniej wysłanym
+  // klientowi), tylko nieobecna w siatce miniatur niżej.
   const activeProject = slug ? projects.find((p) => p.slug === slug) : null;
 
   const pageTitle = activeProject
@@ -21,6 +24,16 @@ export default function GalleryV2Page() {
   const canonical = activeProject
     ? `https://loftprint.pl/gallery/${activeProject.slug}/`
     : "https://loftprint.pl/gallery/";
+  // Podgląd linku (Discord/Facebook/Messenger itp.) ma pokazywać obrazek TEJ
+  // realizacji, nie ogólny obrazek strony. Surowa (pionowa) miniatura
+  // wygląda źle w landscape karcie social media, więc zamiast niej używamy
+  // wygenerowanego automatycznie /og/<slug>.jpg (patrz
+  // scripts/generate-og-images.js, odpalany jako "prebuild" przy każdym
+  // `npm run build`) - ogólny obrazek strony zostaje tylko jako fallback na
+  // /gallery bez wybranego slugu.
+  const ogImage = activeProject
+    ? `https://loftprint.pl/og/${activeProject.slug}.jpg`
+    : "https://loftprint.pl/social/loftprint-og.webp";
 
   return (
     <>
@@ -28,15 +41,17 @@ export default function GalleryV2Page() {
         <title>{pageTitle}</title>
         <meta name="description" content={BASE_DESCRIPTION} />
         <link rel="canonical" href={canonical} />
+        {activeProject?.visible === false && (
+          <meta name="robots" content="noindex" />
+        )}
 
         <meta property="og:type" content="website" />
         <meta property="og:title" content={pageTitle} />
         <meta property="og:description" content={BASE_DESCRIPTION} />
         <meta property="og:url" content={canonical} />
-        <meta
-          property="og:image"
-          content="https://loftprint.pl/social/loftprint-og.webp"
-        />
+        <meta property="og:image" content={ogImage} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
 
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={pageTitle} />
@@ -44,10 +59,7 @@ export default function GalleryV2Page() {
           name="twitter:description"
           content="Zobacz przykłady murali i nadruków UV drukowanych bezpośrednio na ścianach."
         />
-        <meta
-          name="twitter:image"
-          content="https://loftprint.pl/social/loftprint-og.webp"
-        />
+        <meta name="twitter:image" content={ogImage} />
       </Helmet>
 
       <main>
@@ -64,7 +76,7 @@ export default function GalleryV2Page() {
 
         <section aria-label="Galeria realizacji druku ściennego">
           <GalleryV2
-            projects={projects}
+            projects={visibleProjects}
             activeProject={activeProject}
             onClose={() => navigate("/gallery")}
           />

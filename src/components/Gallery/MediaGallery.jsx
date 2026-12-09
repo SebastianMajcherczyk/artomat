@@ -8,7 +8,7 @@ import React, {
 } from "react";
 import { useNavigate } from "react-router-dom";
 import "./MediaGallery.css";
-import { projects as originalProjects } from "./Gallery-data.js";
+import { visibleProjects as originalProjects } from "./Gallery-data.js";
 
 const shuffleArray = (array) => {
   const copy = [...array];
