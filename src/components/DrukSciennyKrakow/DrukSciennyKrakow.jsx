@@ -4,6 +4,7 @@ import { Parallax } from "react-parallax";
 import { Helmet } from "react-helmet-async";
 
 import { Footer } from "../Footer/Footer";
+import SubpageLinks from "../SubpageLinks/SubpageLinks";
 import RegionalBanner from "../Banner/RegionalBanner";
 import FAQ from "../FAQ/FAQ";
 import { faqKrakowItems } from "../FAQ/faq-krakow-data";
@@ -233,6 +234,28 @@ export const DrukSciennyKrakow = () => {
               </section>
             </Element>
           </Parallax>
+
+          <section
+            aria-label="Druk ścienny w innych miejscach"
+            style={{ minHeight: "auto" }}
+          >
+            <SubpageLinks
+              title="Zobacz także"
+              items={[
+                {
+                  label: "Strona główna",
+                  to: "/",
+                  description: "Loftprint - druk ścienny UV. Oferta, galeria i kontakt.",
+                },
+                {
+                  label: "Druk ścienny Śląsk",
+                  to: "/druk-scienny-slask",
+                  description:
+                    "Druk ścienny UV na Śląsku - realizacje, technika i ceny.",
+                },
+              ]}
+            />
+          </section>
 
           <Element name="kontakt" style={{ width: "100%" }}>
             <Footer />

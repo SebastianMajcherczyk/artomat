@@ -7,10 +7,10 @@
   # hostingu SSL jest terminowany przed Apache, więc w tym momencie serwer
   # "myśli", że żądanie jest po HTTP i buduje ten redirect jako
   # http://loftprint.pl/gallery/ zamiast https://. Efekt: /gallery, /technika,
-  # /ceny i /druk-scienny-krakow (adresy dokładnie takie jak w sitemap.xml,
-  # bez końcowego /) przechodziły przez podwójny redirect (https -> http ->
-  # https zamiast prosto), co Google Search Console zgłaszało jako błąd
-  # przekierowania.
+  # /ceny, /druk-scienny-krakow i /druk-scienny-slask (adresy dokładnie takie
+  # jak w sitemap.xml, bez końcowego /) przechodziły przez podwójny redirect
+  # (https -> http -> https zamiast prosto), co Google Search Console
+  # zgłaszało jako błąd przekierowania.
   #
   # Próbowaliśmy to naprawić przez "DirectorySlash Off" (serwowanie katalogu
   # bez przekierowania) — na TYM hostingu skutkowało to 403 Forbidden na
@@ -58,8 +58,9 @@
   RewriteRule ^visualizer/?$ /\#visualizer [R=301,NE,L]
 
   # Strona jest teraz prerenderowana (scripts/prerender.js) — każda realna
-  # trasa (/, /home, /technika, /ceny, /gallery, /druk-scienny-krakow) ma już
-  # własny plik na dysku, więc trafi tu tylko naprawdę nieistniejący adres.
+  # trasa (/, /home, /technika, /ceny, /gallery, /druk-scienny-krakow,
+  # /druk-scienny-slask) ma już własny plik na dysku, więc trafi tu tylko
+  # naprawdę nieistniejący adres.
   # Serwujemy dla niego prawdziwe 404 zamiast dawnego cichego przepisania na
   # /index.html (Google Search Console traktuje to jako błąd "miękkiego 404").
   RewriteCond %{REQUEST_FILENAME} !-f

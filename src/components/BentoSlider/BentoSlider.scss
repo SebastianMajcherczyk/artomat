@@ -1,0 +1,235 @@
+$color-primary: #00375f; // granatowy
+$color-accent: #8b003d; // bordo
+
+// Breakpoint lokalny dla tego komponentu (jak w innych komponentach w tym
+// repo - nie ma współdzielonego pliku zmiennych/breakpointów).
+$bp-desktop: 768px;
+
+.bento-slider {
+  position: relative;
+}
+
+.bento-scroller {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.bento-slide {
+  flex: 0 0 100%;
+  width: 100%;
+  scroll-snap-align: start;
+  box-sizing: border-box;
+  padding: 0 12px 24px;
+}
+
+.bento-slide__title {
+  margin: 0 0 12px;
+  color: $color-accent;
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+// Stała, ograniczona wysokość całej siatki (niezależna od liczby wierszy,
+// którą dyktują dane zestawu - patrz --bento-rows-desktop/mobile liczone w
+// BentoSlider.jsx) - dzięki temu dowolny zestaw (5 kafli czy 10) zawsze
+// mieści się w jednym ekranie bez przewijania; liczba wierszy ustala tylko
+// WZAJEMNE proporcje kafli, nie całkowitą wysokość.
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(var(--bento-rows-desktop, 1), 1fr);
+  height: min(66vh, 680px);
+  // Bez tego siatka rozciąga się na całą szerokość slajdu (~1300px+ na
+  // szerokich ekranach) - przy wysokości ograniczonej do jednego ekranu
+  // każdy kafel wychodzi wtedy dużo szerszy niż wyższy, więc nawet
+  // zdjęcia poziome/kwadratowe nie mieszczą się bez liftowania (contain).
+  // Węższy, scentrowany kontener trzyma kolumny w rozsądnej proporcji do
+  // wysokości wiersza.
+  max-width: 760px;
+  margin: 0 auto;
+  gap: 8px;
+
+  @media (max-width: #{$bp-desktop - 1px}) {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(var(--bento-rows-mobile, 1), 1fr);
+    height: min(74vh, 680px);
+    max-width: 480px;
+  }
+}
+
+.bento-tile {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  // Neutralne tło - widoczne tylko w ułamku sekundy przed załadowaniem
+  // medium (potem je całkowicie zasłania cover/contain/rozmyte tło niżej).
+  background: #eef0f2;
+  grid-column: var(--bento-col-desktop, auto);
+  grid-row: var(--bento-row-desktop, auto);
+
+  @media (max-width: #{$bp-desktop - 1px}) {
+    grid-column: var(--bento-col-mobile, auto);
+    grid-row: var(--bento-row-mobile, auto);
+  }
+}
+
+// Gdy medium jest w trybie "contain" (patrz useFitMode/letterboxStyleOf w
+// BentoSlider.jsx), miejsce wokół niego wypełnia rozmyta, przyciemniona
+// kopia tego samego pliku zamiast pustego koloru - wygląda to jak świadomy
+// zabieg, nie "dziura" w układzie. ::before leży POD właściwym medium
+// (z-index), skalowane nieco w górę (scale), żeby rozmyta krawędź nie była
+// widoczna na brzegach kafla.
+.bento-tile--letterboxed::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--bento-bg-url);
+  background-size: cover;
+  background-position: center;
+  filter: blur(16px) brightness(0.8);
+  transform: scale(1.15);
+  z-index: 0;
+}
+
+.bento-tile__img {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+
+  // Zamiast przycinać medium, które mocno odstaje proporcjami od kształtu
+  // kafla (np. pionowe zdjęcie w szerokim kaflu), skalujemy z zachowaniem
+  // proporcji i pokazujemy całość - tło kafla wypełnia resztę (patrz wyżej).
+  &--contain {
+    object-fit: contain;
+  }
+}
+
+.bento-tile--video {
+  background: #000;
+}
+
+.bento-tile__play {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  background: none;
+}
+
+.bento-tile__play-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.45);
+  color: #fff;
+
+  svg {
+    font-size: 32px;
+  }
+}
+
+.bento-tile--text {
+  background: $color-primary;
+  display: flex;
+  align-items: flex-start;
+}
+
+.bento-tile__text-inner {
+  padding: 12px;
+  overflow: hidden;
+  max-height: 100%;
+  box-sizing: border-box;
+
+  h4 {
+    margin: 0 0 6px;
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 0.8rem;
+    line-height: 1.45;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+.bento-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 55, 95, 0.08);
+  color: $color-primary;
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.3;
+    cursor: default;
+  }
+
+  &--prev {
+    left: 4px;
+  }
+
+  &--next {
+    right: 4px;
+  }
+}
+
+.bento-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding-top: 8px;
+}
+
+.bento-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: none;
+  padding: 0;
+  background: rgba(0, 55, 95, 0.2);
+  cursor: pointer;
+
+  &--active {
+    background: $color-primary;
+  }
+}

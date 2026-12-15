@@ -349,7 +349,7 @@ export const projects = [
   },
   {
     id: 14,
-    title: "Empire of coctails",
+    title: "Empire of Coctails",
     slug: "empire-of-coctails",
     visible: true,
     thumbnails: [path + "/Empire/Druk-scienny-empire-thumb.webp"],
@@ -813,6 +813,16 @@ export const projects = [
     title: "Polonia Bytom",
     slug: "polonia-bytom",
     visible: true,
+    // h1/description/metaTitle/metaDescription - opcjonalne pola per
+    // realizacja (patrz GalleryV2Page.jsx), na razie uzupełnione tylko
+    // tutaj jako test; pozostałe realizacje bez tych pól dalej pokazują
+    // dotychczasowy, ogólny nagłówek/opis/meta.
+    h1: "Druk ścienny na stadionie Polonii Bytom – grafiki klubowe i oznakowanie pomieszczeń",
+    description:
+      "Na nowym stadionie Polonii Bytom wykonaliśmy serię nadruków ściennych UV, łączących identyfikację wizualną klubu z funkcjonalnym oznakowaniem obiektu. Realizacja objęła zarówno dekoracyjne grafiki w klubowych barwach, jak i oznaczenia pięter, pomieszczeń oraz kierunków poruszania się po budynku. W sali konferencyjnej na ścianach pojawiły się charakterystyczne motywy „DUMA BYTOMIA” i „POLONIA Bytom”, a w pozostałych częściach stadionu między innymi herb klubu, symbole jego sportowych sukcesów i oznakowanie pomieszczeń. Szczególnie interesującym elementem realizacji był druk UV bezpośrednio na surowych ścianach betonowych i powierzchniach z bloczków. Technologia druku ściennego pozwoliła nanieść czytelne napisy i grafiki bez stosowania naklejek, folii czy tablic montowanych do ściany. To przykład wykorzystania druku na ścianie w obiekcie sportowym, gdzie estetyka, klubowa tożsamość i praktyczne potrzeby użytkowników tworzą spójną całość. Realizację w Bytomiu, w województwie śląskim, wykonała firma Loftprint z Krakowa.",
+    metaTitle: "Druk ścienny UV na stadionie Polonii Bytom | Loftprint",
+    metaDescription:
+      "Druk ścienny na stadionie Polonii Bytom. Grafiki klubowe, herb, sala konferencyjna i oznakowanie pomieszczeń. Zobacz realizację Loftprint.",
     thumbnails: [path + "/Polonia_Bytom/Polonia_thumb.webp"],
     OG: null,
     media: [
@@ -820,46 +830,70 @@ export const projects = [
         id: 1,
         type: "video",
         src: path + "/Polonia_Bytom/Polonia_1.mp4",
+        title: "Druk UV grafik klubowych w sali konferencyjnej Polonii Bytom",
       },
       {
         id: 2,
         type: "video",
         src: path + "/Polonia_Bytom/Polonia_2.mp4",
+        title: "Druk ścienny na stadionie Polonii Bytom – proces realizacji",
       },
       {
         id: 3,
         type: "image",
         src: path + "/Polonia_Bytom/Polonia_pict_1.webp",
+        title: "Herb Polonii Bytom i grafiki upamiętniające sukcesy klubu",
+        alt: "Herb Polonii Bytom i grafiki przedstawiające sukcesy sportowe klubu na ścianach stadionu",
       },
       {
         id: 5,
         type: "image",
         src: path + "/Polonia_Bytom/Polonia_pict_2.webp",
+        title: "Druk oznakowania pomieszczeń na ścianie z bloczków",
+        description:
+          "Bezpośredni druk UV nazw i oznaczeń pomieszczeń stadionowych na malowanej ścianie z bloczków. Na zdjęciu drukarka wallPen podczas pracy.",
+        alt: "Drukarka wallPen wykonująca oznakowanie pomieszczeń na ścianie z bloczków stadionu Polonii Bytom",
       },
       {
         id: 6,
         type: "image",
         src: path + "/Polonia_Bytom/Polonia_pict_3.webp",
+        title: "Polonia Bytom – napis na niebieskiej ścianie",
+        alt: "Napis Polonia Bytom na niebieskiej ścianie w budynku stadionowym",
       },
       {
         id: 7,
         type: "image",
         src: path + "/Polonia_Bytom/Polonia_pict_4.webp",
+        title: "Druk UV oznakowania pięter bezpośrednio na betonie",
+        description:
+          "Dwujęzyczna informacja kierunkowa na betonowej ścianie stadionu. Druk ścienny pozwala tworzyć system oznakowania bez dodatkowych tablic i folii samoprzylepnych.",
+        alt: "Druk UV informacji kierunkowej i oznaczeń pięter na betonowej ścianie stadionu w Bytomiu",
       },
       {
         id: 8,
         type: "image",
         src: path + "/Polonia_Bytom/Polonia_pict_5.webp",
+        title: "Oznaczenia stadionowe drukowane na surowym betonie",
+        alt: "Oznakowanie stadionowe wykonane technologią druku UV bezpośrednio na betonie",
       },
       {
         id: 9,
         type: "image",
         src: path + "/Polonia_Bytom/Konf_1.webp",
+        title: "Sala konferencyjna – Duma Bytomia",
+        description:
+          "Nadruki ścienne w barwach Polonii Bytom, z motywem panoramy miasta oraz grafikami nawiązującymi do sportowych tradycji klubu.",
+        alt: "Sala konferencyjna Polonii Bytom z nadrukiem ściennym Duma Bytomia w barwach klubowych",
       },
       {
         id: 10,
         type: "image",
         src: path + "/Polonia_Bytom/Konf_2.webp",
+        title: "Logo Polonii Bytom na ścianie sali konferencyjnej",
+        description:
+          "Klubowy logotyp i poziome pasy w barwach Polonii Bytom, wydrukowane bezpośrednio na ścianie.",
+        alt: "Logo Polonii Bytom i poziome pasy klubowe wydrukowane na ścianie sali konferencyjnej",
       },
     ],
   },
@@ -1273,6 +1307,82 @@ export const projects = [
         type: "image",
         src: path + "/Restauracja_Indyjska/RestauracjaIndyjska_3.webp",
         alt: "Gotowy druk ścienny UV – trzy ozdobne łuki z motywem Tadż Mahal i palm w aranżacji restauracji indyjskiej",
+      },
+    ],
+  },
+  {
+    id: 44,
+    title: "Akademia Przed-Szkolna Skrzat",
+    slug: "skrzat-myslowice",
+    visible: true,
+    thumbnails: [path + "/Skrzat_Myslowice/Skrzat_Myslowice_thumb.webp"],
+    OG: null,
+    media: [
+      {
+        id: 1,
+        type: "video",
+        src: path + "/Skrzat_Myslowice/Skrzat_Myslowice_video_1.mp4",
+      },
+      {
+        id: 2,
+        type: "image",
+        src: path + "/Skrzat_Myslowice/Skrzat_Myslowice_1.webp",
+        alt: "Ponad dwumetrowa maskotka Akademii Przed-Szkolnej Skrzat wydrukowana na ścianie przedszkola w Mysłowicach",
+      },
+    ],
+  },
+  {
+    id: 45,
+    title: "StayBuddy",
+    slug: "staybuddy",
+    visible: true,
+    thumbnails: [path + "/Stay_Buddy/StayBuddy_thumb.webp"],
+    OG: null,
+    media: [
+      {
+        id: 1,
+        type: "video",
+        src: path + "/Stay_Buddy/Sb_A.mp4",
+      },
+      {
+        id: 2,
+        type: "video",
+        src: path + "/Stay_Buddy/Sb_B.mp4",
+      },
+      {
+        id: 3,
+        type: "video",
+        src: path + "/Stay_Buddy/Sb_C.mp4",
+      },
+      {
+        id: 4,
+        type: "image",
+        src: path + "/Stay_Buddy/StayBuddy_1.webp",
+        alt: "Ilustracja postaci z logo StayBuddy wydrukowana na betonowej ścianie prywatnego akademika",
+      },
+      {
+        id: 5,
+        type: "image",
+        src: path + "/Stay_Buddy/StayBuddy_2.webp",
+        alt: "Napis „Stay safe, Stay brave, STAYBUDDY” i ilustracje postaci przy barze nad łóżkami w akademiku",
+      },
+      {
+        id: 6,
+        type: "image",
+        src: path + "/Stay_Buddy/StayBuddy_3.webp",
+        alt: "Cztery postacie w ubraniach z logo StayBuddy wydrukowane na surowej betonowej ścianie",
+      },
+      {
+        id: 7,
+        type: "image",
+        src: path + "/Stay_Buddy/StayBuddy_4.webp",
+        alt: "Postać z kubkiem kawy i napis „Stay Focused” na ceglastej ścianie korytarza akademika",
+      },
+      {
+        id: 8,
+        type: "image",
+        src: path + "/Stay_Buddy/StayBuddy_5.webp",
+        alt: "Ilustracja postaci przy drzwiach windy, nadrukowana na ścianie w kolorze terakoty",
       },
     ],
   },

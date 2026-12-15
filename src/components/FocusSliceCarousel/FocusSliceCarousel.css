@@ -1,0 +1,150 @@
+.fsc {
+  display: flex;
+  align-items: stretch;
+  transition: width 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+  max-width: 100%;
+  margin: 0 auto;
+  overflow-x: auto;
+  height: var(--fsc-height, 420px);
+  gap: 4px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.fsc::-webkit-scrollbar {
+  display: none;
+}
+.fsc {
+  cursor: grab;
+}
+.fsc.fsc--dragging {
+  cursor: grabbing;
+  -webkit-user-select: none;
+     -moz-user-select: none;
+          user-select: none;
+  scroll-behavior: auto;
+}
+@media (max-width: 767px) {
+  .fsc {
+    height: var(--fsc-height-mobile, 260px);
+    gap: 4px;
+  }
+}
+
+.fsc-slice {
+  position: relative;
+  height: 100%;
+  flex: 0 0 90px;
+  border: none;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: flex-basis 1.2s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.9s ease;
+}
+@media (max-width: 767px) {
+  .fsc-slice {
+    flex-basis: 64px;
+  }
+}
+@media (min-width: 768px) {
+  .fsc-slice {
+    border-radius: 48px;
+  }
+}
+.fsc-slice:focus-visible {
+  outline: 2px solid #8b003d;
+  outline-offset: 2px;
+}
+@media (min-width: 768px) {
+  .fsc-slice:hover:not(.fsc-slice--focused) {
+    flex-basis: 114px;
+  }
+}
+.fsc-slice--focused {
+  flex: 0 0 auto;
+}
+@media (min-width: 768px) {
+  .fsc-slice--focused {
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.3);
+  }
+}
+
+.fsc-slice__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+  display: block;
+}
+
+.fsc-slice--focused .fsc-slice__img {
+  -o-object-fit: contain;
+     object-fit: contain;
+}
+
+@media (min-width: 768px) {
+  .fsc-slice--focused img.fsc-slice__img {
+    animation: fsc-kenburns 6s ease-in-out infinite alternate;
+  }
+}
+@keyframes fsc-kenburns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.09);
+  }
+}
+.fsc-slice__dim {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  transition: opacity 0.3s ease;
+}
+
+.fsc-slice--focused .fsc-slice__dim {
+  opacity: 0;
+}
+
+.fsc-slice__caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 16px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0));
+  color: #fff;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  opacity: 0;
+  transition: opacity 0.25s ease 0.15s;
+  pointer-events: none;
+}
+.fsc-slice__caption strong {
+  font-size: 1.1rem;
+}
+.fsc-slice__caption span {
+  font-size: 0.85rem;
+  opacity: 0.9;
+}
+@media (min-width: 768px) {
+  .fsc-slice__caption {
+    transform: translateY(14px);
+    transition: opacity 0.15s ease;
+  }
+}
+
+.fsc-slice--focused .fsc-slice__caption {
+  opacity: 1;
+  transform: translateY(0);
+}
+@media (min-width: 768px) {
+  .fsc-slice--focused .fsc-slice__caption {
+    transition: opacity 0.3s ease 0.5s, transform 0.3s ease 0.5s;
+  }
+}/*# sourceMappingURL=FocusSliceCarousel.css.map */

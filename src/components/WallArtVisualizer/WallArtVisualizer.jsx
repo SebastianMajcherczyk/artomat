@@ -278,8 +278,9 @@ const WallArtVisualizer = () => {
           />
           {!designImageURL ? (
             <button
-              onClick={() => wallImageURL && openFileInput("design")}
+              onClick={() => openFileInput("design")}
               className={`label ${!wallImageURL ? "disabled" : "enabled"}`}
+              disabled={!wallImageURL}
             >
               Wybierz zdjęcie projektu
             </button>

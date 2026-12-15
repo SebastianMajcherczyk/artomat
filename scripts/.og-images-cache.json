@@ -170,5 +170,13 @@
   "restauracja-indyjska": {
     "srcPath": "C:\\Users\\smajc\\artomat\\public\\Realizacje\\Restauracja_Indyjska\\RestauracjaIndyjska_3.webp",
     "srcMtime": 1796751821075.2495
+  },
+  "skrzat-myslowice": {
+    "srcPath": "C:\\Users\\smajc\\artomat\\public\\Realizacje\\Skrzat_Myslowice\\Skrzat_Myslowice_thumb.webp",
+    "srcMtime": 1797363018896.0295
+  },
+  "staybuddy": {
+    "srcPath": "C:\\Users\\smajc\\artomat\\public\\Realizacje\\Stay_Buddy\\StayBuddy_thumb.webp",
+    "srcMtime": 1797362896673.9128
   }
 }

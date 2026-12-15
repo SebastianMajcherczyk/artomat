@@ -6,6 +6,7 @@ import { Helmet } from "react-helmet-async";
 
 import { Banner } from "../components/Banner/Banner";
 import { Footer } from "../components/Footer/Footer";
+import SubpageLinks from "../components/SubpageLinks/SubpageLinks";
 
 const ForWhom = React.lazy(() => import("../components/ForWhom/ForWhom"));
 const Gallery = React.lazy(() => import("../components/Gallery/Gallery"));
@@ -193,6 +194,33 @@ export default function HomePage() {
               </section>
             </Element>
           </Parallax>
+
+          {/* Globalny "section" w App.scss wymusza min-height: 40vh/80vh
+              (efekt pełnoekranowego scrolla na stronie głównej) - tutaj to
+              nadpisane lokalnie, bo to zwykły, krótki blok linków, nie pełna
+              sekcja scrolla. */}
+          <section
+            aria-label="Druk ścienny w innych miastach i regionach"
+            style={{ minHeight: "auto" }}
+          >
+            <SubpageLinks
+              title="Druk ścienny w Twoim regionie"
+              items={[
+                {
+                  label: "Kraków i Małopolska",
+                  to: "/druk-scienny-krakow",
+                  description:
+                    "Druk ścienny UV w Krakowie i okolicach - realizacje, technika i ceny.",
+                },
+                {
+                  label: "Śląsk",
+                  to: "/druk-scienny-slask",
+                  description:
+                    "Druk ścienny UV na Śląsku - realizacje, technika i ceny.",
+                },
+              ]}
+            />
+          </section>
 
           <Element name="kontakt" style={{ width: "100%" }}>
             <Footer />

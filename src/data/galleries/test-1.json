@@ -1,0 +1,154 @@
+{
+  "slug": "test-1",
+  "title": "Zestaw testowy (demo) – różne proporcje i kadrowania",
+  "notes": "Zdjęcia pożyczone z istniejących realizacji (Monet, Korling) wyłącznie do testu komponentu BentoSlider - nie jest to prawdziwa nowa realizacja. Hero = 01-panorama (najpełniej pokazuje skalę nadruku na całej ścianie, dobre światło, dwa wydruki w jednym kadrze). Siatka ma stałą, ograniczoną wysokość (mieści się na jednym ekranie), więc przy wielu kaflach kolumny wychodzą szersze niż niejedno medium jest wysokie/wąskie - komponent wykrywa to automatycznie (useFitMode) i zamiast przycinać, skaluje z zachowaniem proporcji (contain) z rozmytym tłem z tego samego zdjęcia zamiast twardego kadrowania. To normalne dla pionowych/wąskich kafli przy tym układzie, nie błąd.",
+  "images": [
+    {
+      "id": "01-panorama",
+      "type": "image",
+      "file": "01-panorama.jpg",
+      "width": 3356,
+      "height": 1729,
+      "isHero": true,
+      "focalPoint": {
+        "x": 50,
+        "y": 45
+      },
+      "alt": "Druk ścienny UV – dwa wydruki na ścianie w garażu, widok panoramiczny",
+      "notes": "Hero: pełny widok obu wydruków na ścianie, najlepiej pokazuje skalę i jakość druku. Pełna szerokość, 3 wiersze - przycięcie ok. 10%, najbliżej progu 12%.",
+      "desktop": {
+        "gridColumn": "1 / 5",
+        "gridRow": "1 / 3"
+      },
+      "mobile": {
+        "gridColumn": "1 / 3",
+        "gridRow": "1 / 2"
+      }
+    },
+    {
+      "id": "02-landscape",
+      "type": "image",
+      "file": "02-landscape.jpg",
+      "width": 1920,
+      "height": 1204,
+      "isHero": false,
+      "focalPoint": {
+        "x": 50,
+        "y": 45
+      },
+      "alt": "Druk ścienny UV – widok garażu z dwoma wydrukami, format poziomy",
+      "notes": "Kafel 2x2, bardzo bliskie dopasowanie proporcji (przycięcie ok. 2%) - najlepiej dopasowany kafel w całym zestawie.",
+      "desktop": {
+        "gridColumn": "1 / 3",
+        "gridRow": "5 / 7"
+      },
+      "mobile": {
+        "gridColumn": "1 / 3",
+        "gridRow": "5 / 6"
+      }
+    },
+    {
+      "id": "03-portrait",
+      "type": "image",
+      "file": "03-portrait.jpg",
+      "width": 1260,
+      "height": 1920,
+      "isHero": false,
+      "focalPoint": {
+        "x": 50,
+        "y": 45
+      },
+      "alt": "Druk ścienny UV – dworzec kolejowy, zbliżenie, format pionowy",
+      "notes": "Wąski pionowy kafel dopasowany do portretowych proporcji zdjęcia; przy stałej wysokości wiersza przycięcie wychodzi powyżej progu 12% (ok. 19%) - do ew. dostrojenia po podglądzie.",
+      "desktop": {
+        "gridColumn": "1 / 2",
+        "gridRow": "3 / 5"
+      },
+      "mobile": {
+        "gridColumn": "1 / 2",
+        "gridRow": "2 / 4"
+      }
+    },
+    {
+      "id": "04-portrait",
+      "type": "image",
+      "file": "04-portrait.jpg",
+      "width": 1328,
+      "height": 1920,
+      "isHero": false,
+      "focalPoint": {
+        "x": 50,
+        "y": 55
+      },
+      "alt": "Druk ścienny UV – dworzec kolejowy, drugi kadr, format pionowy",
+      "notes": "Jak wyżej - wąski pionowy kafel, przycięcie ok. 24% z powodu proporcji siatki; focal point przesunięty niżej, bo motyw na zdjęciu jest nieco niżej w kadrze (więcej pustej ściany u góry).",
+      "desktop": {
+        "gridColumn": "2 / 3",
+        "gridRow": "3 / 5"
+      },
+      "mobile": {
+        "gridColumn": "2 / 3",
+        "gridRow": "2 / 4"
+      }
+    },
+    {
+      "id": "05-square",
+      "type": "image",
+      "file": "05-square.jpg",
+      "width": 1502,
+      "height": 1474,
+      "isHero": false,
+      "focalPoint": {
+        "x": 50,
+        "y": 35
+      },
+      "alt": "Druk ścienny UV – czarno-biały plakat nad kanapą, format kwadratowy",
+      "notes": "Kafel 2x3 dopasowany niemal idealnie do kwadratowych proporcji (przycięcie ok. 5%). Focal point przesunięty w górę, żeby przy kadrowaniu nie wpadała kanapa z dołu kadru.",
+      "desktop": {
+        "gridColumn": "3 / 5",
+        "gridRow": "3 / 5"
+      },
+      "mobile": {
+        "gridColumn": "1 / 3",
+        "gridRow": "4 / 5"
+      }
+    },
+    {
+      "id": "06-video",
+      "type": "video",
+      "file": "06-video.mp4",
+      "width": 1080,
+      "height": 1920,
+      "isHero": false,
+      "focalPoint": {
+        "x": 45,
+        "y": 35
+      },
+      "alt": "Nagranie z procesu druku UV na ścianie - głowica drukująca w trakcie pracy",
+      "notes": "Plakat to klatka z 1. sekundy (wyciągnięta ffmpeg) pokazująca głowicę drukującą w akcji - dobrze zapowiada treść filmu. Klik -> odtwarzanie (bez autoplay, żeby nie obciążać wydajności przy wielu kaflach na raz).",
+      "desktop": {
+        "gridColumn": "3 / 4",
+        "gridRow": "5 / 7"
+      },
+      "mobile": {
+        "gridColumn": "1 / 2",
+        "gridRow": "6 / 7"
+      }
+    },
+    {
+      "id": "07-text",
+      "type": "text",
+      "title": "Druk ścienny UV – jak to działa?",
+      "body": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nadruk powstaje bezpośrednio na ścianie, bez tapety czy naklejki - trwale i w pełnej rozdzielczości, niezależnie od kształtu i wielkości pomieszczenia.",
+      "notes": "Przykładowy kafel tekstowy (tytuł + lorem ipsum) wg wzoru z nadesłanych inspiracji (\"Opis realizacji\"). Docelowa treść do ustalenia - to tylko placeholder pokazujący, że taki typ kafla działa.",
+      "desktop": {
+        "gridColumn": "4 / 5",
+        "gridRow": "5 / 7"
+      },
+      "mobile": {
+        "gridColumn": "2 / 3",
+        "gridRow": "6 / 7"
+      }
+    }
+  ]
+}

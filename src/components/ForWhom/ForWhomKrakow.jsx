@@ -81,9 +81,12 @@ const ForWhomKrakow = () => {
                 urządzić mieszkanie po swojemu – tak, by ściany oddawały
                 charakter domowników. Może to być panorama Krakowa, ulubione
                 zdjęcie, abstrakcyjny wzór albo motyw do pokoju dziecka. Nadruk
-                jest trwały, wodoodporny i suchy od razu po wykonaniu, więc
-                ścianę można bez problemu delikatnie myć bez obaw o zniszczenie
-                obrazu.
+                jest trwały, odporny na wilgoć i suchy od razu po wykonaniu,
+                dzięki czemu gotową ścianę można delikatnie przecierać miękką,
+                wilgotną ściereczką (bez szorowania i silnych środków
+                czyszczących). Jeśli ściana ma być regularnie myta lub
+                dezynfekowana, daj nam znać przy wycenie, żebyśmy ocenili
+                warunki użytkowania.
               </p>
             </AccordionDetails>
           </Accordion>

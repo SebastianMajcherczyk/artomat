@@ -1,12 +1,23 @@
-import { Link as RouterLink } from "react-router-dom";
+import { Link as RouterLink, useLocation } from "react-router-dom";
 import { RightSideMotionDiv } from "../Styled/StyledMotionDiv";
 import { AnimatedH2 } from "../Styled/StyledHeader";
 import useSectionReveal from "../../hooks/useSectionReveal";
 import { krakowRealizacje } from "./krakow-realizacje-data";
 import "./KrakowRealizacje.css";
 
+// Grupowanie wizualne "rejestru" wg miejscowości (pole city w
+// krakow-realizacje-data.js) - ten sam układ co w SlaskRealizacje.jsx.
+const CITY_ORDER = ["Kraków", "Wieliczka", "Niepołomice"];
+
+const groupedByCity = CITY_ORDER.map((city) => ({
+  city,
+  items: krakowRealizacje.filter((item) => item.city === city),
+})).filter((group) => group.items.length > 0);
+
 const KrakowRealizacje = () => {
   const [sectionRef, isSectionVisible] = useSectionReveal();
+  const location = useLocation();
+  let rowIndex = 0;
 
   return (
     <div className="kr-container" ref={sectionRef}>
@@ -31,49 +42,63 @@ const KrakowRealizacje = () => {
           muzealną czy prywatną przestrzeń.
         </p>
 
-        <div className="kr-list">
-          {krakowRealizacje.map((item, index) => (
-            <article key={item.slug} className="kr-item">
-              <h3>{item.title}</h3>
+        <div className="kr-register">
+          {groupedByCity.map((group) => (
+            <div className="kr-city-group" key={group.city}>
+              <span className="kr-city-label">{group.city}</span>
 
-              <div className="kr-item-body">
-                <img
-                  className={
-                    "kr-figure-img" +
-                    (index % 2 === 1
-                      ? " kr-figure-img--right"
-                      : " kr-figure-img--left")
-                  }
-                  src={item.image}
-                  alt={item.alt}
-                  width={item.width}
-                  height={item.height}
-                  loading="lazy"
-                  decoding="async"
-                />
+              {group.items.map((item) => {
+                const isReversed = rowIndex % 2 === 1;
+                rowIndex += 1;
 
-                <p>{item.text}</p>
+                return (
+                  <article
+                    key={item.slug}
+                    className={
+                      "kr-row" + (isReversed ? " kr-row--reverse" : "")
+                    }
+                  >
+                    <img
+                      className="kr-row-thumb"
+                      src={item.image}
+                      alt={item.alt}
+                      width={item.width}
+                      height={item.height}
+                      loading="lazy"
+                      decoding="async"
+                    />
 
-                {(item.gallerySlug || item.facebookReelUrl) && (
-                  <div className="kr-links">
-                    {item.gallerySlug && (
-                      <RouterLink to={`/gallery/${item.gallerySlug}`}>
-                        Zobacz więcej zdjęć tej realizacji
-                      </RouterLink>
-                    )}
-                    {item.facebookReelUrl && (
-                      <a
-                        href={item.facebookReelUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        Zobacz film z realizacji na Facebooku
-                      </a>
-                    )}
-                  </div>
-                )}
-              </div>
-            </article>
+                    <div className="kr-row-body">
+                      <h3>{item.title}</h3>
+                      <p>{item.text}</p>
+
+                      {(item.gallerySlug || item.facebookReelUrl) && (
+                        <div className="kr-links">
+                          {item.gallerySlug && (
+                            <RouterLink
+                              to={`/gallery/${item.gallerySlug}`}
+                              state={{ backgroundLocation: location }}
+                            >
+                              {item.galleryLinkLabel ||
+                                "Zobacz więcej zdjęć tej realizacji"}
+                            </RouterLink>
+                          )}
+                          {item.facebookReelUrl && (
+                            <a
+                              href={item.facebookReelUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                            >
+                              Zobacz film z realizacji na Facebooku
+                            </a>
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
           ))}
         </div>
 

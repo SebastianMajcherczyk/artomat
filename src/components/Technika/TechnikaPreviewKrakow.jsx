@@ -12,7 +12,7 @@ const tech = process.env.PUBLIC_URL + "/TechnikaImg";
 
 const features = [
   {
-    title: "Duży format, bez łączenia brytów",
+    title: "Duży format bez łączenia brytów",
     image: {
       src: `${tech}/max_size.webp`,
       alt: "Maksymalna wysokość nadruku do 4 metrów, szerokość praktycznie bez ograniczeń",
@@ -20,17 +20,15 @@ const features = [
     content: (
       <>
         <p>
-          Maksymalna wysokość nadruku to 4 metry, a szerokość jest
-          praktycznie nieograniczona. Drukarka przemieszcza się wzdłuż ściany
-          po systemie szyn, stopniowo nanosząc kolejne fragmenty obrazu.
+          Drukujemy grafiki o wysokości do około 4 m. Możliwa szerokość
+          zależy od długości dostępnej ściany i miejsca na ustawienie szyn.
+          Nawet przy wielometrowym nadruku nie ma łączeń typowych dla
+          fototapety układanej z pasów.
         </p>
         <p>
-          Technologia sprawdza się zarówno przy niewielkich logotypach w
-          firmowych recepcjach, jak i rozbudowanych kompozycjach w hotelach,
-          szkołach czy obiektach użyteczności publicznej. Przykładem jest
-          wykonany przez nas w Krakowie panoramiczny mural o szerokości
-          ponad 8 metrów, przedstawiający Smoka Wawelskiego i symbole
-          miasta.
+          Przykładem jest mural ze Smokiem Wawelskim o szerokości ponad 8 m,
+          który wydrukowaliśmy w łączniku między parkingiem Kraków Airport a
+          hotelem Hilton Garden Inn.
         </p>
       </>
     ),
@@ -44,10 +42,9 @@ const features = [
     content: (
       <>
         <p>
-          Drukarka potrzebuje odpowiedniej przestrzeni roboczej, dlatego
-          nadruk nie może dochodzić bezpośrednio do sufitu, podłogi ani
-          bocznych przeszkód. Przy standardowych warunkach należy uwzględnić
-          następujące minimalne marginesy:
+          Głowica potrzebuje miejsca na przejazd również poza krawędzią
+          nadruku. W standardowych warunkach przy planowaniu grafiki
+          przyjmij orientacyjnie:
         </p>
         <ul>
           <li>31 cm od podłogi</li>
@@ -56,68 +53,64 @@ const features = [
           <li>15 cm od prawej strony</li>
         </ul>
         <p>
-          W przypadku wnęk, skosów, schodów lub innych nietypowych elementów
-          architektonicznych możliwości wykonania nadruku oceniamy
-          indywidualnie.
+          Przy schodach, wnękach, skosach i wystających ościeżnicach pole
+          druku ustalamy indywidualnie. Sprawdzamy też, czy przed ścianą jest
+          wystarczająco dużo miejsca na ustawienie drukarki i wypoziomowanie
+          szyn.
         </p>
       </>
     ),
   },
   {
-    title: "Nie tylko biała, idealnie gładka ściana",
+    title: "Druk na ciemnych i fakturowanych ścianach",
     content: (
       <>
         <p>
-          Druk ścienny wykonujemy na typowych powierzchniach malowanych, ale
-          również na betonie, cegle, drewnie i wielu innych materiałach.
-          Odpowiednio dobrana technologia pozwala wykorzystać naturalną
-          fakturę podłoża jako element kompozycji.
+          Drukujemy na malowanym tynku, a po ocenie podłoża również na
+          betonie, cegle czy drewnie. Faktura podłoża pozostaje widoczna po
+          wydrukowaniu grafiki i może stać się częścią kompozycji.
         </p>
         <p>
-          Ma to szczególne znaczenie przy aranżacji loftów, lokali
-          usługowych czy wnętrz krakowskich kamienic, gdzie oryginalna
-          struktura ściany może dodatkowo podkreślić charakter grafiki.
-        </p>
-        <p>
-          Możemy drukować także na ścianach ciemnych i intensywnie
-          kolorowych. W takich przypadkach stosujemy biały poddruk, który
-          pozwala zachować odpowiednią intensywność i czytelność kolorów.
+          Na ciemnych lub intensywnie kolorowych ścianach stosujemy biały
+          poddruk pod tymi fragmentami grafiki, które tego wymagają. Dzięki
+          temu jasne elementy pozostają czytelne, a kolory zachowują
+          nasycenie.
         </p>
       </>
     ),
   },
   {
-    title: "Nadruk nie musi być prostokątem",
+    title: "Nadruk może mieć nieregularny obrys",
     content: (
       <>
         <p>
-          W przeciwieństwie do tradycyjnej fototapety druk bezpośredni nie
-          wymaga zamknięcia projektu w prostokątnym formacie. Grafika może
-          mieć nieregularny obrys, składać się z oddzielnych elementów lub
-          stopniowo zanikać, płynnie łącząc się z kolorem ściany.
+          Możemy wydrukować same litery, logotyp lub ilustrację bez
+          prostokątnego tła. Projekt może też składać się z kilku
+          oddzielnych elementów albo stopniowo zanikać przy krawędziach. W
+          miejscach bez nadruku tłem pozostaje kolor ściany.
         </p>
         <p>
-          Daje to dużą swobodę projektowania, od dyskretnych dekoracji po
-          rozbudowane kompozycje łączące logotypy, fotografie, ilustracje i
-          elementy architektury wnętrza.
+          Taki układ pozwala dopasować grafikę do wnętrza. Jej elementy
+          można na przykład rozmieścić nad drzwiami i po ich bokach, jeśli
+          jest tam miejsce na bezpieczny przejazd głowicy.
         </p>
       </>
     ),
   },
   {
-    title: "Technologia to tylko część dobrej realizacji",
+    title: "Co sprawdzamy przed drukiem?",
     content: (
       <>
         <p>
-          O jakości i trwałości nadruku decyduje nie tylko sama drukarka.
-          Równie istotne są rodzaj i stan podłoża, kolor ściany,
-          przygotowanie grafiki oraz właściwe zastosowanie białego poddruku.
+          Prześlij zdjęcie całej ściany i podaj planowane wymiary grafiki.
+          Jeśli masz już projekt, dołącz plik w najwyższej dostępnej
+          jakości. Sprawdzimy, czy jego rozdzielczość i proporcje
+          odpowiadają docelowemu formatowi.
         </p>
         <p>
-          Dlatego przed realizacją analizujemy warunki techniczne i pomagamy
-          dopasować projekt do konkretnego miejsca. W przypadku nietypowych
-          powierzchni możemy wykonać próbę przyczepności lub sprawdzić
-          wybrane rozwiązania przed rozpoczęciem właściwego druku.
+          Jeśli ściana jest świeżo malowana lub pokryta specjalistyczną
+          farbą, podaj jej nazwę. Przy nietypowych powłokach możemy wykonać
+          próbę przyczepności przed właściwą realizacją.
         </p>
       </>
     ),
@@ -132,7 +125,7 @@ const TechnikaPreviewKrakow = () => {
       <AnimatedH2 isSectionVisible={isSectionVisible}>Technika</AnimatedH2>
 
       <AnimatedH3 isSectionVisible={isSectionVisible}>
-        Druk ścienny UV w Krakowie. Technologia, która daje nowe możliwości
+        Druk ścienny UV w Krakowie. Możliwości i wymagania techniczne
       </AnimatedH3>
 
       <LeftSideMotionDiv
@@ -141,23 +134,11 @@ const TechnikaPreviewKrakow = () => {
       >
         <div className="technika-preview-card">
           <p>
-            Druk ścienny UV pozwala przenosić zdjęcia, grafiki, ilustracje,
-            napisy i logotypy bezpośrednio na powierzchnię ściany, bez
-            konieczności stosowania tapet, folii czy innych materiałów
-            pośrednich.
-          </p>
-          <p>
-            W Loftprint wykorzystujemy dwie profesjonalne drukarki wallPen,
-            zaprojektowane i produkowane w Niemczech. Dzięki precyzyjnej
-            mechanice, laserowej kontroli odległości od podłoża i
-            przemysłowym głowicom Ricoh możemy wykonywać zarówno niewielkie
-            dekoracje, jak i wielkoformatowe murale o wysokiej
-            szczegółowości.
-          </p>
-          <p>
-            Dysponując dwiema maszynami, możemy elastyczniej planować
-            terminy, realizować zlecenia równolegle i sprawniej obsługiwać
-            większe projekty na terenie Krakowa i Małopolski.
+            W Loftprint pracujemy na dwóch drukarkach wallPen z
+            przemysłowymi głowicami Ricoh. Głowica porusza się pionowo, a
+            drukarka przesuwa się wzdłuż ściany po poziomych szynach.
+            Atrament trafia bezpośrednio na podłoże i jest utwardzany
+            światłem UV podczas druku.
           </p>
         </div>
       </LeftSideMotionDiv>

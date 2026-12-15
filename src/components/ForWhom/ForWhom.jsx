@@ -31,7 +31,7 @@ const ForWhom = () => {
         {" "}
         <p>
           Oferujemy pracę z innowacyjną technologią, która całkowicie zmieni
-          Twoje wyobrażenie i podejście po aranżacji wnętrz. Przenoszenie
+          Twoje wyobrażenie i podejście do aranżacji wnętrz. Przenoszenie
           projektów cyfrowych na ściany budynków jeszcze nigdy nie było tak
           proste! Druk ścienny to idealne rozwiązanie dla:
         </p>
@@ -81,10 +81,12 @@ const ForWhom = () => {
                 będąc przy tym jakościową, trwałą i estetyczną alternatywą dla
                 popularnych tapet lub naklejek. To również dużo lepszy sposób na
                 transfer wizji i marzeń Twojej pociechy prosto na ścianę
-                dziecięcego pokoju — tusz naszej drukarki jest w 100%
-                wodoodporny i suchy zaraz po wykonaniu zlecenia. Umożliwia
-                bezproblemowe mycie powierzchni bez zmartwień o trwałość
-                naniesionego obrazu.
+                dziecięcego pokoju — tusz naszej drukarki jest suchy i odporny
+                na wilgoć zaraz po wykonaniu zlecenia, dzięki czemu gotową
+                ścianę można delikatnie przecierać miękką, wilgotną ściereczką
+                (bez szorowania i silnych środków czyszczących). Jeśli ściana ma
+                być regularnie myta lub dezynfekowana, daj nam znać przy
+                wycenie, żebyśmy ocenili warunki użytkowania.
               </p>
             </AccordionDetails>
           </Accordion>
@@ -138,13 +140,13 @@ const ForWhom = () => {
             </AccordionSummary>
             <AccordionDetails>
               <p>
-                Dzięki personalizowanym muralom wnętrze lokalu przeobraża się w
-                unikalną przestrzeń, której nie sposób zapomnieć. Technologia
-                druku umożliwia m.in. stworzenie oryginalnej tapety w pokojach
-                hotelowych, naniesienie menu na dowolnie wybrane podłoże,
-                skomponowanie tła do zdjęć, które wyróżni Twoje miejsce,
-                przyciągając uwagę gości i tworząc niepowtarzalne doświadczenia
-                z wizyty.
+                Mapa świata w sali geografii, ilustracje pokazujące zjawiska
+                fizyczne w pracowni albo maskotka przedszkola witająca dzieci
+                przy wejściu. Nadruk może być dekoracją, pomocą dydaktyczną lub
+                czytelnym oznaczeniem sal i pięter. Grafikę dopasowujemy do
+                wieku dzieci, funkcji pomieszczenia i miejsca, z którego będzie
+                oglądana. Możemy wykorzystać gotowy projekt placówki lub pomóc
+                przygotować grafikę od podstaw.
               </p>
             </AccordionDetails>
           </Accordion>

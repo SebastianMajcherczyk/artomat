@@ -34,6 +34,7 @@ const STATIC_ROUTES = [
   "/ceny",
   "/gallery",
   "/druk-scienny-krakow",
+  "/druk-scienny-slask",
   "/inspiracje",
 ];
 

@@ -22,73 +22,93 @@ $color-text: #001829;
   line-height: 1.6;
 }
 
-.kr-list {
-  display: flex;
-  flex-direction: column;
-  gap: 2.75rem;
-  width: 100%;
-  margin-top: 1.5rem;
-}
-
-// Zdjęcia mają bardzo różne proporcje (pionowe/poziome) i nie mają być
-// kadrowane - sztywne dwie kolumny (zdjęcie | tekst) wyrównane do góry
-// wyglądały źle w obu kierunkach: poziome zdjęcie jest dużo niższe niż
-// kolumna tekstu (pusta przestrzeń pod zdjęciem), pionowe jest wyższe niż
-// tekst (sterczy poza blok). Zamiast tego zdjęcie "wpływa" w tekst (CSS
-// float) - wysokość całego bloku wynika naturalnie z tego, co jest
-// dłuższe: obrazu czy tekstu, bez żadnego wymuszonego dopasowania.
-.kr-item {
+// "Rejestr realizacji": jeden ciągły panel zamiast wielu osobnych kart,
+// projekty pogrupowane wg miejscowości (pole city w krakow-realizacje-data.js)
+// - ten sam układ co w analogicznej sekcji na /druk-scienny-slask
+// (SlaskRealizacje.scss). Pionowa "szyna" (border-left kolejnych
+// .kr-city-group) + etykieta miejscowości jako plakietka na niej to jedyny
+// odważniejszy akcent - reszta (linie poziome między wierszami zamiast cieni
+// kart) jest celowo wycofana.
+.kr-register {
   box-sizing: border-box;
   width: 100%;
-  padding: 24px clamp(18px, 3vw, 32px);
+  margin-top: 1.5rem;
+  padding: 4px clamp(18px, 3vw, 32px) 8px;
   border-radius: 16px;
   background: rgba(255, 255, 255, 0.82);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
+}
+
+.kr-city-group {
+  position: relative;
+  padding-left: 22px;
+  border-left: 2px solid rgba(0, 55, 95, 0.22);
+
+  &:not(:last-child) {
+    margin-bottom: 4px;
+  }
+}
+
+.kr-city-label {
+  display: inline-flex;
+  align-items: center;
+  margin: 20px 0 2px -30px;
+  padding: 4px 16px;
+  border-radius: 999px;
+  background: $color-primary;
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.kr-row {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(14px, 2.5vw, 22px);
+  padding: 18px 0;
+  border-top: 1px solid rgba(0, 55, 95, 0.14);
+
+  &:first-of-type {
+    border-top: none;
+  }
+}
+
+// Naprzemienny układ obraz/tekst - tylko na desktopie (na mobile i tak jest
+// jedna kolumna, więc kierunek nie ma znaczenia).
+@media (min-width: 681px) {
+  .kr-row--reverse {
+    flex-direction: row-reverse;
+  }
+}
+
+.kr-row-thumb {
+  flex: 0 0 auto;
+  width: 250px;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 3px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+}
+
+.kr-row-body {
+  flex: 1 1 auto;
+  min-width: 0;
   color: $color-text;
 
   > h3 {
-    margin: 0 0 14px;
+    margin: 0 0 8px;
     color: $color-primary;
+    font-size: 1.05rem;
   }
-}
-
-.kr-item-body {
-  // Blokuje zapadanie się rodzica, gdy ostatni potomek (obraz) jest floated.
-  overflow: hidden;
 
   p {
-    margin: 0 0 14px;
+    margin: 0 0 10px;
     text-align: justify;
-    line-height: 1.6;
-  }
-}
-
-.kr-figure-img {
-  display: block;
-  width: min(320px, 42%);
-  height: auto;
-  margin-bottom: 14px;
-  border-radius: 14px;
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
-
-  &--left {
-    float: left;
-    margin-right: clamp(16px, 3vw, 28px);
-  }
-
-  &--right {
-    float: right;
-    margin-left: clamp(16px, 3vw, 28px);
-  }
-
-  @media (max-width: 767px) {
-    float: none !important;
-    width: min(300px, 80%);
-    margin: 0 auto 16px;
+    line-height: 1.55;
   }
 }
 
 .kr-links {
-  clear: both;
   display: flex;
   flex-wrap: wrap;
   gap: 8px 18px;
@@ -101,6 +121,30 @@ $color-text: #001829;
     &:hover {
       color: $color-primary;
     }
+  }
+}
+
+@media (max-width: 680px) {
+  .kr-city-group {
+    padding-left: 14px;
+    border-left-width: 1px;
+  }
+
+  .kr-city-label {
+    margin-left: -16px;
+    font-size: 0.8rem;
+    padding: 3px 14px;
+  }
+
+  .kr-row {
+    flex-direction: column;
+  }
+
+  .kr-row-thumb {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    margin: 0 auto;
   }
 }
 

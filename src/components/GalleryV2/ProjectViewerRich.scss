@@ -145,6 +145,18 @@ $color-accent: #8b003d; // bordo
   pointer-events: none;
 }
 
+.pvr-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 .pvr-nav {
   position: absolute;
   // Wyśrodkowane w obszarze media (pomijając pasek podpisu pod spodem),

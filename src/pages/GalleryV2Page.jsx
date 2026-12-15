@@ -10,6 +10,12 @@ const BASE_TITLE = "Realizacje druku ściennego UV - Loftprint";
 const BASE_DESCRIPTION =
   "Zobacz realizacje Loftprint - druk ścienny UV, murale i nadruki bezpośrednio na ścianach w biurach, szkołach, lokalach usługowych, obiektach sportowych i wnętrzach prywatnych.";
 
+// Renderowana samodzielnie (pełna siatka miniatur + modal) tylko wtedy, gdy
+// /gallery lub /gallery/:slug to prawdziwa, bezpośrednia lokalizacja
+// (udostępniony link, wejście z wyszukiwarki, prerender w
+// scripts/prerender.js). Otwarcie z /druk-scienny-krakow lub
+// /druk-scienny-slask w ogóle nie montuje tego komponentu - obsługuje je
+// osobno GalleryProjectModal.jsx (patrz backgroundLocation w App-lazy.jsx).
 export default function GalleryV2Page() {
   const { slug } = useParams();
   const navigate = useNavigate();
@@ -19,8 +25,12 @@ export default function GalleryV2Page() {
   const activeProject = slug ? projects.find((p) => p.slug === slug) : null;
 
   const pageTitle = activeProject
-    ? `${activeProject.title.trim()} - Realizacja druku ściennego UV - Loftprint`
+    ? activeProject.metaTitle ||
+      `${activeProject.title.trim()} - Realizacja druku ściennego UV - Loftprint`
     : BASE_TITLE;
+  const pageDescription = activeProject
+    ? activeProject.metaDescription || BASE_DESCRIPTION
+    : BASE_DESCRIPTION;
   const canonical = activeProject
     ? `https://loftprint.pl/gallery/${activeProject.slug}/`
     : "https://loftprint.pl/gallery/";
@@ -39,7 +49,7 @@ export default function GalleryV2Page() {
     <>
       <Helmet>
         <title>{pageTitle}</title>
-        <meta name="description" content={BASE_DESCRIPTION} />
+        <meta name="description" content={pageDescription} />
         <link rel="canonical" href={canonical} />
         {activeProject?.visible === false && (
           <meta name="robots" content="noindex" />
@@ -47,7 +57,7 @@ export default function GalleryV2Page() {
 
         <meta property="og:type" content="website" />
         <meta property="og:title" content={pageTitle} />
-        <meta property="og:description" content={BASE_DESCRIPTION} />
+        <meta property="og:description" content={pageDescription} />
         <meta property="og:url" content={canonical} />
         <meta property="og:image" content={ogImage} />
         <meta property="og:image:width" content="1200" />
@@ -55,22 +65,25 @@ export default function GalleryV2Page() {
 
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={pageTitle} />
-        <meta
-          name="twitter:description"
-          content="Zobacz przykłady murali i nadruków UV drukowanych bezpośrednio na ścianach."
-        />
+        <meta name="twitter:description" content={pageDescription} />
         <meta name="twitter:image" content={ogImage} />
       </Helmet>
 
       <main>
         <section className="subpage-intro">
-          <h1>Realizacje druku ściennego UV</h1>
+          <h1 id="gallery-heading" tabIndex={-1}>
+            {activeProject?.h1 || "Realizacje druku ściennego UV"}
+          </h1>
 
           <p>
-            Zobacz realizacje wykonane przez Loftprint bezpośrednio na ścianach
-            w biurach, szkołach, lokalach usługowych, obiektach sportowych i
-            wnętrzach prywatnych. Kliknij miniaturę, aby otworzyć wybraną
-            realizację i obejrzeć zdjęcia oraz filmy.
+            {activeProject?.description || (
+              <>
+                Zobacz realizacje wykonane przez Loftprint bezpośrednio na
+                ścianach w biurach, szkołach, lokalach usługowych, obiektach
+                sportowych i wnętrzach prywatnych. Kliknij miniaturę, aby
+                otworzyć wybraną realizację i obejrzeć zdjęcia oraz filmy.
+              </>
+            )}
           </p>
         </section>
 

@@ -1,0 +1,231 @@
+$color-accent: #8b003d; // bordo
+
+// Breakpoint lokalny (jak w innych komponentach w tym repo) - poniżej tej
+// szerokości obowiązuje układ mobilny, który na razie zostaje nietknięty;
+// wszystkie nowe efekty niżej są świadomie zablokowane pod tym progiem.
+$bp-desktop: 768px;
+
+// Stała szerokość nieaktywnego kafla (80-100px) - ten sam numer jest
+// odejmowany/dodawany w obu miejscach niżej, więc zmienia się tylko tutaj.
+$unfocused-width: 90px;
+$unfocused-width-mobile: 64px;
+
+.fsc {
+  display: flex;
+  align-items: stretch;
+  // Szerokość przychodzi jako jawny inline style z JS (suma kafli - patrz
+  // duży komentarz "WAŻNE #2" w FocusSliceCarousel.jsx: width:fit-content
+  // i display:inline-flex OBA zawodziły tu w testach - przeglądarka
+  // zamrażała własną szerokość kontenera na samej sumie gapów, ignorując
+  // szerokość dzieci, mimo że dzieci same w sobie miały poprawny rozmiar).
+  // transition na width sprawia, że cały wiersz rośnie/maleje w tym samym
+  // tempie co aktywny kafel w środku, zamiast zostawać węższy/szerszy niż
+  // zawartość przez chwilę.
+  transition: width 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+  max-width: 100%;
+  margin: 0 auto;
+  overflow-x: auto;
+  height: var(--fsc-height, 420px);
+  // Odrobinę ciaśniejszy odstęp na desktopie niż poprzednio (było 6px) -
+  // mobile ma własną, nietkniętą wartość w media query niżej.
+  gap: 4px;
+  // Pasek przewijania jest wizualnie ukryty (brzydki, psuje wygląd na
+  // ekranach węższych niż suma kafli, ale za szerokich na breakpoint
+  // mobilny) - samo przewijanie (kółko myszy, przeciąganie - patrz
+  // onMouseDown w .jsx, touch) nadal działa, to tylko ukrycie widżetu.
+  scrollbar-width: none; // Firefox
+  -ms-overflow-style: none; // starszy Edge/IE
+  &::-webkit-scrollbar {
+    display: none; // Chrome/Safari/nowy Edge
+  }
+  // Sygnalizuje, że można złapać i przeciągnąć (patrz handleMouseDown).
+  cursor: grab;
+
+  &.fsc--dragging {
+    cursor: grabbing;
+    // Bez tego przeciąganie zaznaczałoby tekst/obrazy pod kursorem.
+    user-select: none;
+    // W trakcie przeciągania scrollLeft zmienia się ręcznie klatka po
+    // klatce - transition na width (do animacji focus/hover) nie
+    // przeszkadza, ale wyłączamy go na wszelki wypadek, żeby nic nie
+    // "doganiało" kursora z opóźnieniem.
+    scroll-behavior: auto;
+  }
+
+  @media (max-width: #{$bp-desktop - 1px}) {
+    height: var(--fsc-height-mobile, 260px);
+    gap: 4px;
+  }
+}
+
+.fsc-slice {
+  position: relative;
+  height: 100%;
+  // Stała szerokość w spoczynku - nie zależy od proporcji zdjęcia (to
+  // tylko wąski "pasek"/zapowiedź, nie ma miejsca, by cokolwiek było
+  // widać bez przycięcia).
+  flex: 0 0 #{$unfocused-width};
+  border: none;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 10px;
+  cursor: pointer;
+  // 0.9s - zmierzone z referencyjnego nagrania (było 0.45s, ledwo
+  // zauważalne); wyraźnie wolniejsze, "bardziej premium" tempo.
+  transition:
+    flex-basis 1.2s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.9s ease;
+
+  @media (max-width: #{$bp-desktop - 1px}) {
+    flex-basis: $unfocused-width-mobile;
+  }
+
+  // Duży, stały promień (w px, nie %) na desktopie - przy wąskim (90px)
+  // nieaktywnym kaflu wygląda to jak pełna "pigułka"/kapsuła (promień >
+  // połowa szerokości), a na szerokim aktywnym kaflu ta sama wartość daje
+  // zwykłe, umiarkowane zaokrąglenie - to zmierzone z nagrania referencji,
+  // wcześniejsze 14px było ledwo różne od bazowych 10px i niewidoczne na
+  // pierwszy rzut oka. Mobile zostaje przy bazowej wartości wyżej.
+  @media (min-width: $bp-desktop) {
+    border-radius: 48px;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-accent;
+    outline-offset: 2px;
+  }
+
+  // Podgląd pod kursorem (tylko desktop - na dotyku "hover" i tak nie
+  // istnieje w użytecznej formie): nieaktywne kafle lekko się poszerzają,
+  // zanim jeszcze klikniesz, jako zapowiedź interakcji. Wyłączone dla
+  // aktywnego kafla (:not), żeby nie gryzło się z jego własną, dokładną
+  // szerokością z aspect-ratio niżej.
+  @media (min-width: $bp-desktop) {
+    &:hover:not(.fsc-slice--focused) {
+      flex-basis: #{$unfocused-width + 24px};
+    }
+  }
+
+  // Aktywny kafel: grow/shrink zablokowane tutaj (0 0), a konkretną
+  // szerokość w px (z realnych proporcji medium) dokłada JSX przez inline
+  // style flex-basis - to jedyny sposób, żeby przejście dało się płynnie
+  // animować (patrz duży komentarz w FocusSliceCarousel.jsx: CSS nie
+  // animuje flex-basis do/z "auto").
+  &--focused {
+    flex: 0 0 auto;
+
+    // Miękki cień "unoszący" aktywny kafel nad resztą rzędu - tylko
+    // desktop. box-shadow nie jest przycinany przez overflow:hidden
+    // elementu, na którym jest ustawiony (to dotyczy tylko jego dzieci),
+    // więc działa mimo overflow:hidden wyżej.
+    @media (min-width: $bp-desktop) {
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.3);
+    }
+  }
+}
+
+.fsc-slice__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  // cover tylko dla nieaktywnego wąskiego paska (musi coś wypełnić bez
+  // dziur); na aktywnym kaflu box ma już dokładnie te same proporcje co
+  // medium (aspect-ratio wyżej), więc "contain" nie ma tu nic do roboty -
+  // ale to bezpieczniejszy wybór niż cover na wypadek drobnych rozjazdów
+  // zaokrągleń, żeby mieć gwarancję zera przycięcia na aktywnym kaflu.
+  object-fit: cover;
+  display: block;
+}
+
+.fsc-slice--focused .fsc-slice__img {
+  object-fit: contain;
+}
+
+// "Oddech" (Ken Burns) na aktywnym kaflu - tylko desktop, i tylko na
+// zdjęciach (selektor "img.fsc-slice__img", nie samo ".fsc-slice__img",
+// które pasuje też do <video>). Na wideo animowanie transform:scale
+// powodowało widoczne "trzęsienie się" obrazu - przeglądarka musi na nowo
+// kompozytować już zdekodowaną klatkę wideo przy nie-całkowitej skali na
+// każdą klatkę animacji, czego statyczny obraz nie ma problemu robić.
+// Uwaga: tego efektu NIE MA w analizowanym nagraniu referencyjnym
+// (zmierzone - zero różnicy klatek w spoczynku) - to świadomy dodatek na
+// Twoją prośbę o dodanie efektów, nie próba odtworzenia referencji.
+@media (min-width: $bp-desktop) {
+  .fsc-slice--focused img.fsc-slice__img {
+    animation: fsc-kenburns 6s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes fsc-kenburns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.09);
+  }
+}
+
+.fsc-slice__dim {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  transition: opacity 0.3s ease;
+}
+
+.fsc-slice--focused .fsc-slice__dim {
+  opacity: 0;
+}
+
+.fsc-slice__caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 16px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0));
+  color: #fff;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  opacity: 0;
+  // Bazowa wartość (obowiązuje też na mobile - nietknięta, jak było).
+  transition: opacity 0.25s ease 0.15s;
+  pointer-events: none;
+
+  strong {
+    font-size: 1.1rem;
+  }
+
+  span {
+    font-size: 0.85rem;
+    opacity: 0.9;
+  }
+
+  // Wjazd od dołu + szybkie, bez opóźnienia znikanie - zmierzone z
+  // referencji (podpis poprzedniego aktywnego kafla znika niemal
+  // natychmiast po kliknięciu, dużo szybciej niż się potem pojawia nowy -
+  // stąd dwa osobne czasy, ten tutaj dotyczy TYLKO znikania/spoczynku;
+  // wejście ma własny, wolniejszy czas w regule "--focused" niżej).
+  // Tylko desktop - mobile zostaje przy prostszym fade wyżej.
+  @media (min-width: $bp-desktop) {
+    transform: translateY(14px);
+    transition: opacity 0.15s ease;
+  }
+}
+
+.fsc-slice--focused .fsc-slice__caption {
+  opacity: 1;
+  transform: translateY(0);
+
+  // Opóźnione, wolniejsze pojawienie się (0.5s opóźnienia + 0.3s fade) -
+  // zmierzone z referencji: podpis zaczyna się pojawiać dopiero w połowie
+  // przejścia szerokości, nie razem z nim. Tylko desktop.
+  @media (min-width: $bp-desktop) {
+    transition:
+      opacity 0.3s ease 0.5s,
+      transform 0.3s ease 0.5s;
+  }
+}

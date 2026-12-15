@@ -131,6 +131,7 @@ const GalleryV2 = ({ projects, activeProject, onClose }) => {
                   to={`/gallery/${project.slug}`}
                   className="gv2-thumb"
                   data-title={project.title.trim()}
+                  data-slug={project.slug}
                   aria-label={`Otwórz realizację: ${project.title.trim()}`}
                   ref={index === 0 ? firstTileRef : null}
                 >
