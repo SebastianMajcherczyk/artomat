@@ -9,6 +9,7 @@ import "./SlaskRealizacje.css";
 // używane wyłącznie do grupowania wizualnego "rejestru" poniżej - nie zmienia
 // treści ani kolejności danych źródłowych w slask-realizacje-data.js.
 const CITY_LABELS = {
+  biala: "Bielsko-Biała",
   bytom: "Bytom",
   knurow: "Knurów",
   myslowice: "Mysłowice",
@@ -16,8 +17,9 @@ const CITY_LABELS = {
 };
 
 // Kolejność grup odpowiada kolejności miast wymienionych w tekście wstępu/
-// podsumowania sekcji ("Bytomia, Knurowa, Mikołowa i Mysłowic").
-const CITY_ORDER = ["bytom", "knurow", "mikolow", "myslowice"];
+// podsumowania sekcji ("Bielska-Białej, Bytomia, Knurowa, Mikołowa i
+// Mysłowic").
+const CITY_ORDER = ["biala", "bytom", "knurow", "mikolow", "myslowice"];
 
 const cityKeyFromSlug = (slug) => slug.split("-").pop();
 
@@ -46,10 +48,11 @@ const SlaskRealizacje = () => {
           ścianach u klientów.
         </p>
         <p className="sr-intro">
-          Poniżej pokazujemy realizacje z Bytomia, Knurowa, Mikołowa i
-          Mysłowic. Są wśród nich klubowe oznakowanie, wielkoformatowa
-          fotografia śląskiego familoka, grafika do pracowni fizycznej oraz
-          dwa różne sposoby wykorzystania efektu głębi w dekoracji wnętrza.
+          Poniżej pokazujemy realizacje z Bielska-Białej, Bytomia, Knurowa,
+          Mikołowa i Mysłowic. Są wśród nich klubowe oznakowanie,
+          wielkoformatowa fotografia śląskiego familoka, grafika do pracowni
+          fizycznej, reklama napoju na ścianie siłowni oraz dwa różne sposoby
+          wykorzystania efektu głębi w dekoracji wnętrza.
         </p>
 
         <div className="sr-register">
@@ -115,9 +118,10 @@ const SlaskRealizacje = () => {
             fotografię
           </h3>
           <p>
-            Realizacje z Bytomia, Knurowa, Mikołowa i Mysłowic pokazują, jak
-            różne zadania może spełniać nadruk na ścianie. Może pomóc w
-            orientacji na stadionie, wyróżnić szkolną pracownię albo
+            Realizacje z Bielska-Białej, Bytomia, Knurowa, Mikołowa i
+            Mysłowic pokazują, jak różne zadania może spełniać nadruk na
+            ścianie. Może pomóc w orientacji na stadionie, wyróżnić szkolną
+            pracownię albo
             przenieść do biura osobistą historię zapisaną na zdjęciu. Jeśli
             planujesz druk ścienny na Śląsku, zobacz pełną galerię lub
             skontaktuj się z nami. Zdjęcie ściany, orientacyjne wymiary

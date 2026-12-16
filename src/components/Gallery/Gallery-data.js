@@ -1386,6 +1386,48 @@ export const projects = [
       },
     ],
   },
+  {
+    id: 46,
+    title: "Ustronianka Arctic+",
+    slug: "ustronianka-arctic-plus",
+    visible: true,
+    thumbnails: [path + "/Ustronianka_Arctic/Ustronianka_Arctic_thumb.webp"],
+    OG: null,
+    media: [
+      {
+        id: 1,
+        type: "video",
+        src: path + "/Ustronianka_Arctic/Ustronianka_Arctic_video_1.mp4",
+      },
+      {
+        id: 2,
+        type: "video",
+        src: path + "/Ustronianka_Arctic/Ustronianka_Arctic_video_2.mp4",
+      },
+      {
+        id: 3,
+        type: "video",
+        src: path + "/Ustronianka_Arctic/Ustronianka_Arctic_video_3.mp4",
+      },
+      {
+        id: 4,
+        type: "video",
+        src: path + "/Ustronianka_Arctic/Ustronianka_Arctic_video_4.mp4",
+      },
+      {
+        id: 5,
+        type: "image",
+        src: path + "/Ustronianka_Arctic/Ustronianka_Arctic_1.webp",
+        alt: "Reklama napoju Arctic+ Vitamin Water Pro wydrukowana na ścianie siłowni, obok sztangi i hantli",
+      },
+      {
+        id: 6,
+        type: "image",
+        src: path + "/Ustronianka_Arctic/Ustronianka_Arctic_2.webp",
+        alt: "Zbliżenie na butelkę Arctic+ Protein o smaku mango-pomarańcza wydrukowaną na ścianie siłowni",
+      },
+    ],
+  },
 ];
 
 // Realizacje z visible:false są ukrywane bez usuwania danych/plików -

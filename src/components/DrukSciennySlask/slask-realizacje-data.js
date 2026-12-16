@@ -5,9 +5,9 @@
 //
 // gallerySlug wskazuje na istniejący wpis w Gallery-data.js (link "Zobacz
 // więcej zdjęć tej realizacji"): "polonia-bytom", "familok", "amea",
-// "artformer" i "skrzat-myslowice" już tam istnieją - SP nr 3 (Mikołów) nie
-// ma jeszcze własnego wpisu w pełnej galerii, więc zostaje null, żeby nie
-// linkować donikąd.
+// "artformer", "skrzat-myslowice" i "ustronianka-arctic-plus" już tam
+// istnieją - SP nr 3 (Mikołów) nie ma jeszcze własnego wpisu w pełnej
+// galerii, więc zostaje null, żeby nie linkować donikąd.
 
 const path = process.env.PUBLIC_URL + "/Lokalizacje/Slask";
 
@@ -76,6 +76,17 @@ export const slaskRealizacje = [
     alt: "Granatowo-złota maska wydrukowana na ścianie przy ekspozycji drewnianych schodów w Artformer w Bytomiu",
     text: "W salonie Artformer w Bytomiu wykonaliśmy nadruk dekoracyjnej maski na ścianie obok ekspozycji drewnianych schodów. Granatowe i złote ornamenty, refleksy oraz cienie nadają masce wrażenie przestrzenności. Na jasnej ścianie wyraźnie widać jej nieregularny obrys. Grafika jest przykładem dekoracji do salonu wyposażenia wnętrz, która wykorzystuje wolną powierzchnię przy ekspozycji. Można ją obejrzeć z bliska i zobaczyć, jak druk ścienny oddaje drobne elementy ornamentu.",
     gallerySlug: "artformer",
+    facebookReelUrl: undefined,
+  },
+  {
+    slug: "impact-bielsko-biala",
+    title: "Bielsko-Biała – druk ścienny w klubie IMPACT",
+    image: `${path}/Ustronianka_Bielsko_Biala_sq.webp`,
+    width: 600,
+    height: 600,
+    alt: "Druk ścienny UV w klubie IMPACT w Bielsku-Białej – wielkoformatowa reklama arctic+ na ścianie siłowni",
+    text: "Realizacja druku ściennego w Bielsku-Białej, gdzie na zlecenie firmy Ustronianka wykonaliśmy nadruk reklamowy promujący markę arctic+ w klubie sportowym IMPACT. Wielkoformatową grafikę z wizerunkiem produktu, dynamicznymi rozbryzgami napoju i realistycznie odwzorowanym sprzętem treningowym wydrukowaliśmy bezpośrednio na ścianie siłowni w technologii UV. To przykład wykorzystania druku ściennego w reklamie produktów w miejscu, w którym ich potencjalni odbiorcy spędzają czas na co dzień. Podobne realizacje wykonujemy w siłowniach, klubach fitness i innych obiektach sportowych na terenie całego Śląska.",
+    gallerySlug: "ustronianka-arctic-plus",
     facebookReelUrl: undefined,
   },
 ];
