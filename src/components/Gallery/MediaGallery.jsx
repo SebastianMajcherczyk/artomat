@@ -198,7 +198,10 @@ const MediaGallery = ({
         }`}
         style={{ maxHeight: isPreviewMode ? "none" : maxHeight }}
       >
-        <ul className="gallery-grid" ref={gridRef}>
+        <ul
+          className={`gallery-grid${isPreviewMode ? " gallery-grid--preview" : ""}`}
+          ref={gridRef}
+        >
           {thumbs.map((item, idx) => (
             <li key={item.key}>
               <button

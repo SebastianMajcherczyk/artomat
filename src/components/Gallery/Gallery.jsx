@@ -6,13 +6,19 @@ import ProjectViewerV2 from "../GalleryV2/ProjectViewerV2";
 import useSectionReveal from "../../hooks/useSectionReveal";
 import "./Gallery.css";
 
-const FEATURED_GALLERY_IDS = [35, 30, 28, 14, 22, 29, 39, 38, 26];
+// 12 pozycji: siatka podglądu (.gallery-grid--preview w MediaGallery.scss)
+// ma STAŁĄ liczbę kolumn per breakpoint (3 kol. na telefonie, 4 na
+// tablecie/desktopie, 6 na bardzo szerokich ekranach) zamiast dopasowywać
+// kolumny do dostępnej szerokości - 12 dzieli się bez reszty przez 3, 4 i 6,
+// więc ostatni wiersz nigdy nie ma samotnego jednego kafelka. Na telefonie
+// CSS chowa 3 ostatnie (zostaje 9).
+const FEATURED_GALLERY_IDS = [35, 30, 42, 14, 22, 29, 39, 38, 26, 43, 46, 12];
 
 const DEFAULT_LEAD = (
   <p className="paragraph">
     Nasze realizacje nie są po prostu zwykłymi nadrukami na ścianach. Każdy
-    wykonany projekt, to pasja, historia i pomysł, któremu nadaliśmy kształtu
-    i formy. Odkryj, co zmalowaliśmy:
+    wykonany projekt, to pasja, historia i pomysł, któremu nadaliśmy kształtu i
+    formy. Odkryj, co zmalowaliśmy:
   </p>
 );
 

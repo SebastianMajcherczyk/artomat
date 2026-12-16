@@ -76,6 +76,50 @@ $easing: cubic-bezier(0.2, 0.8, 0.2, 1);
     padding: 0;
     margin: 0;
   }
+
+  // Podgląd na stronie głównej (.gallery-grid--preview, 12 pozycji - patrz
+  // FEATURED_GALLERY_IDS w Gallery.jsx) dostaje WŁASNY układ: zamiast flex
+  // zawijanego luzem (liczba kolumn zależy wtedy płynnie od dokładnej
+  // szerokości okna - przy nieograniczonej z góry szerokości .app-container
+  // to i tak prędzej czy później trafia na kolumnę, która zostawia w
+  // ostatnim wierszu dokładnie 1 samotny kafelek), siatka CSS Grid ze STAŁĄ
+  // liczbą kolumn per breakpoint. 12 dzieli się bez reszty przez 3, 4 i 6,
+  // więc niezależnie od dokładnej szerokości okna (w ramach danego
+  // breakpointu) ostatni wiersz zawsze wychodzi pełny albo wyraźnie krótszy
+  // (nigdy "1"). Telefon dodatkowo chowa 3 ostatnie kafelki (zostaje 9 / 3
+  // kolumny = też bez reszty).
+  //
+  // Breakpointy 768px / 1440px to jedyne dwa miejsca do podkręcenia przy
+  // testowaniu w dev tools - przy zmianie liczby kolumn pamiętaj, żeby 12
+  // (albo 9 dla wariantu <768px) dalej dzieliło się bez reszty, inaczej
+  // wraca problem samotnego kafelka.
+  &.gallery-grid--preview {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    justify-content: unset;
+
+    @media (min-width: 768px) {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    @media (min-width: 1440px) {
+      grid-template-columns: repeat(6, 1fr);
+    }
+
+    li:nth-child(n + 10) {
+      display: none;
+
+      @media (min-width: 768px) {
+        display: block;
+      }
+    }
+
+    .thumb {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 3 / 4;
+    }
+  }
 }
 
 /* ===================== kafelek ===================== */
