@@ -74,6 +74,13 @@ export const reviews = [
     text: "Firma godna polecenia, rzetelność i profesjonalizm. Bardzo dobry kontakt z P. Sebastianem. Jesteśmy bardzo zadowoleni z wydruku na ścianie.",
     photo: `${path}/malgorzata-michalska.webp`,
   },
+  {
+    id: "lili",
+    author: "Lili",
+    rating: 5,
+    text: "Serdecznie polecam. Bardzo dobra jakość druku, piękne odwzorowanie kolorów i dbałość o szczegóły. Grafika prezentuje się rewelacyjnie i nadaje wnętrzu wyjątkowego charakteru. Jesteśmy bardzo zadowoleni z efektu końcowego!",
+    photo: `${path}/indian-restaurant.webp`,
+  },
 ];
 
 // Ten sam zestaw opinii jest też ręcznie zduplikowany jako JSON-LD

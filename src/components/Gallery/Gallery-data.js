@@ -1099,7 +1099,7 @@ export const projects = [
   },
   {
     id: 38,
-    title: "Amea",
+    title: "Amea Beauty",
     slug: "amea",
     visible: true,
     thumbnails: [path + "/Amea/Amea_thumb.webp"],
