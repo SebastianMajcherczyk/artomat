@@ -1,5 +1,5 @@
 import { Link as RouterLink, useLocation } from "react-router-dom";
-import { RightSideMotionDiv } from "../Styled/StyledMotionDiv";
+import { LeftSideMotionDiv } from "../Styled/StyledMotionDiv";
 import { AnimatedH2 } from "../Styled/StyledHeader";
 import useSectionReveal from "../../hooks/useSectionReveal";
 import { slaskRealizacje } from "./slask-realizacje-data";
@@ -39,7 +39,7 @@ const SlaskRealizacje = () => {
         Realizacje Loftprint na Śląsku
       </AnimatedH2>
 
-      <RightSideMotionDiv isSectionVisible={isSectionVisible} className="sr-body">
+      <LeftSideMotionDiv isSectionVisible={isSectionVisible} className="sr-body">
         <p className="sr-intro">
           Na stadionie nadruk w klubowych barwach pomaga kibicom odnaleźć
           właściwe piętro. W biurze może przywołać wspomnienie rodzinnego
@@ -141,7 +141,7 @@ const SlaskRealizacje = () => {
             </RouterLink>
           </div>
         </div>
-      </RightSideMotionDiv>
+      </LeftSideMotionDiv>
     </div>
   );
 };

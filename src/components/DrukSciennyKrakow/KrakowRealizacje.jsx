@@ -1,5 +1,5 @@
 import { Link as RouterLink, useLocation } from "react-router-dom";
-import { RightSideMotionDiv } from "../Styled/StyledMotionDiv";
+import { LeftSideMotionDiv } from "../Styled/StyledMotionDiv";
 import { AnimatedH2 } from "../Styled/StyledHeader";
 import useSectionReveal from "../../hooks/useSectionReveal";
 import { krakowRealizacje } from "./krakow-realizacje-data";
@@ -25,7 +25,7 @@ const KrakowRealizacje = () => {
         Realizacje Loftprint w Krakowie i okolicach
       </AnimatedH2>
 
-      <RightSideMotionDiv isSectionVisible={isSectionVisible} className="kr-body">
+      <LeftSideMotionDiv isSectionVisible={isSectionVisible} className="kr-body">
         <p className="kr-intro">
           Kraków to miejsce, w którym powstało wiele naszych realizacji druku
           ściennego. Pracowaliśmy dla hoteli, restauracji, firm, szkół,
@@ -129,7 +129,7 @@ const KrakowRealizacje = () => {
             </RouterLink>
           </div>
         </div>
-      </RightSideMotionDiv>
+      </LeftSideMotionDiv>
     </div>
   );
 };

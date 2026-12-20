@@ -137,9 +137,9 @@ export const DrukSciennySlask = () => {
             bgImageAlt="tło"
             strength={strength}
           >
-            <Element name="dla-kogo">
-              <section>
-                <ForWhomSlask />
+            <Element name="realizacje">
+              <section aria-label="Realizacje druku ściennego na Śląsku">
+                <SlaskRealizacje />
               </section>
             </Element>
           </Parallax>
@@ -150,9 +150,9 @@ export const DrukSciennySlask = () => {
             bgImageAlt="tło"
             strength={strength}
           >
-            <Element name="technika">
-              <section aria-label="Technika druku ściennego UV na Śląsku">
-                <TechnikaPreviewSlask />
+            <Element name="dla-kogo">
+              <section>
+                <ForWhomSlask />
               </section>
             </Element>
           </Parallax>
@@ -163,9 +163,9 @@ export const DrukSciennySlask = () => {
             bgImageAlt="tło"
             strength={strength}
           >
-            <Element name="realizacje">
-              <section aria-label="Realizacje druku ściennego na Śląsku">
-                <SlaskRealizacje />
+            <Element name="technika">
+              <section aria-label="Technika druku ściennego UV na Śląsku">
+                <TechnikaPreviewSlask />
               </section>
             </Element>
           </Parallax>

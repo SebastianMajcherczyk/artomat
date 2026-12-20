@@ -133,9 +133,9 @@ export const DrukSciennyKrakow = () => {
             bgImageAlt="tło"
             strength={strength}
           >
-            <Element name="dla-kogo">
-              <section>
-                <ForWhomKrakow />
+            <Element name="gallery">
+              <section aria-label="Realizacje druku ściennego w Krakowie">
+                <KrakowRealizacje />
               </section>
             </Element>
           </Parallax>
@@ -146,9 +146,9 @@ export const DrukSciennyKrakow = () => {
             bgImageAlt="tło"
             strength={strength}
           >
-            <Element name="technika">
-              <section aria-label="Technika druku ściennego UV w Krakowie">
-                <TechnikaPreviewKrakow />
+            <Element name="dla-kogo">
+              <section>
+                <ForWhomKrakow />
               </section>
             </Element>
           </Parallax>
@@ -159,9 +159,9 @@ export const DrukSciennyKrakow = () => {
             bgImageAlt="tło"
             strength={strength}
           >
-            <Element name="gallery">
-              <section aria-label="Realizacje druku ściennego w Krakowie">
-                <KrakowRealizacje />
+            <Element name="technika">
+              <section aria-label="Technika druku ściennego UV w Krakowie">
+                <TechnikaPreviewKrakow />
               </section>
             </Element>
           </Parallax>
