@@ -108,6 +108,17 @@ export const Footer = () => {
           </div>
         </div>
       </div>
+
+      <div className="footer-legal">
+        <RouterLink to="/polityka-prywatnosci">Polityka prywatności</RouterLink>
+        {/* Klasa "cky-banner-element" to oficjalny hak CookieYes - ich
+            skrypt (cdn-cookieyes.com, wczytany w index.html) sam podpina
+            pod każdy element z tą klasą kliknięcie otwierające ponownie
+            panel zgód, niezależnie gdzie na stronie się znajduje. */}
+        <button type="button" className="cky-banner-element footer-cookie-btn">
+          Zmień ustawienia cookies
+        </button>
+      </div>
     </footer>
   );
 };

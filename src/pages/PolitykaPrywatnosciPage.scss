@@ -1,0 +1,54 @@
+// Dokument z 8 ponumerowanymi sekcjami - za dużo nagłówków, żeby każdy był
+// pełnowymiarowym, wyśrodkowanym h2 (globalnie 1.5rem/4rem w App.scss, patrz
+// komentarz w FAQ.scss). Jak w FAQ.jsx i CenyFull.jsx, powtarzające się
+// nagłówki sekcji to h3 (domyślnie skromniejsze: 1.1rem/1.5rem) wyrównane do
+// lewej, nie globalnie wyśrodkowane h2.
+
+.pp-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding-bottom: 40px;
+}
+
+.pp-block {
+  width: min(900px, 90%);
+  margin: 0 auto;
+  padding: 30px clamp(20px, 4vw, 50px);
+  border-radius: 20px;
+  background-color: rgba(255, 255, 255, 0.75);
+  box-shadow:
+    20.7px 20.7px 6.7px -5px rgba(0, 0, 0, 0.1),
+    35.4px 35.4px 18.4px -5px rgba(0, 0, 0, 0.09),
+    49.1px 49.1px 44.3px -5px rgba(0, 0, 0, 0.06);
+
+  h3 {
+    justify-content: flex-start;
+    text-align: left;
+    margin-top: 26px;
+
+    &:first-of-type {
+      margin-top: 0;
+    }
+  }
+
+  p {
+    text-align: justify;
+    width: 100%;
+    color: #001829;
+    line-height: 1.6;
+  }
+
+  a {
+    color: #8b003d;
+    font-weight: 600;
+  }
+}
+
+// Mała, wyciszona notka pod leadem w subpage-intro (data aktualizacji) -
+// bez tego miałaby ten sam, zbyt mocny styl co zwykły akapit intro.
+.pp-updated {
+  color: #00375f;
+  font-size: 0.85rem;
+}

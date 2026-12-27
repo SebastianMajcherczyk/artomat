@@ -1,0 +1,41 @@
+.pp-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding-bottom: 40px;
+}
+
+.pp-block {
+  width: min(900px, 90%);
+  margin: 0 auto;
+  padding: 30px clamp(20px, 4vw, 50px);
+  border-radius: 20px;
+  background-color: rgba(255, 255, 255, 0.75);
+  box-shadow: 20.7px 20.7px 6.7px -5px rgba(0, 0, 0, 0.1), 35.4px 35.4px 18.4px -5px rgba(0, 0, 0, 0.09), 49.1px 49.1px 44.3px -5px rgba(0, 0, 0, 0.06);
+}
+.pp-block h3 {
+  justify-content: flex-start;
+  text-align: left;
+  margin-top: 26px;
+}
+.pp-block h3:first-of-type {
+  margin-top: 0;
+}
+.pp-block p {
+  text-align: justify;
+  width: 100%;
+  color: #001829;
+  line-height: 1.6;
+}
+.pp-block a {
+  color: #8b003d;
+  font-weight: 600;
+}
+
+.pp-updated {
+  color: #00375f;
+  font-size: 0.85rem;
+}
+
+/*# sourceMappingURL=PolitykaPrywatnosciPage.css.map */

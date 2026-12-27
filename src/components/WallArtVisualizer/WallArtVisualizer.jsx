@@ -285,6 +285,7 @@ const WallArtVisualizer = () => {
         <div className={`${wallImageURL ? "canvas" : "invisible"}`}>
           <canvas
             ref={canvasRef}
+            data-clarity-mask="true"
             style={{
               border: "1px solid black",
             }}

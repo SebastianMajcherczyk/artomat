@@ -12,6 +12,7 @@ import ScrollToTop from "./components/ScrollToTop/ScrollToTop";
 import GalleryV2Page from "./pages/GalleryV2Page";
 import GalleryProjectModal from "./pages/GalleryProjectModal";
 import InspiracjePage from "./pages/InspiracjePage";
+import PolitykaPrywatnosciPage from "./pages/PolitykaPrywatnosciPage";
 import TmpFocusSliceDemo from "./pages/_tmp_FocusSliceDemo";
 
 const AppLazy = () => {
@@ -45,6 +46,10 @@ const AppLazy = () => {
         <Route path="/druk-scienny-slask" element={<DrukSciennySlask />} />
         <Route path="/gallery/:slug" element={<GalleryV2Page />} />
         <Route path="/inspiracje" element={<InspiracjePage />} />
+        <Route
+          path="/polityka-prywatnosci"
+          element={<PolitykaPrywatnosciPage />}
+        />
         <Route path="/_tmp-focus-slice" element={<TmpFocusSliceDemo />} />
       </Routes>
 

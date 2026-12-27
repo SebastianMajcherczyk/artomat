@@ -36,6 +36,7 @@ const STATIC_ROUTES = [
   "/druk-scienny-krakow",
   "/druk-scienny-slask",
   "/inspiracje",
+  "/polityka-prywatnosci",
 ];
 
 // Każda realizacja z Gallery-data.js (widoczna czy nie - patrz pole
