@@ -31,10 +31,9 @@ export const faqSlaskItems = [
     question: "Czy muszę mieć gotowy projekt do druku na ścianie?",
     answer: (
       <p>
-        Wystarczy zdjęcie, logo, szkic lub pomysł. Sprawdzimy, czy materiał
-        ma odpowiednią jakość do druku w wybranym formacie, i pomożemy
-        dopasować kompozycję do wymiarów, koloru i układu ściany. Możemy też
-        przygotować grafikę od podstaw. Przykłady znajdziesz w sekcji{" "}
+        {
+          "Wystarczy zdjęcie, logo, szkic lub pomysł. Sprawdzimy, czy materiał ma odpowiednią jakość do druku w wybranym formacie, i pomożemy dopasować kompozycję do wymiarów, koloru i układu ściany. Możemy też przygotować grafikę od podstaw. Przykłady znajdziesz w sekcji "
+        }
         <a href="#inspiracje">Grafika na ścianę</a>.
       </p>
     ),

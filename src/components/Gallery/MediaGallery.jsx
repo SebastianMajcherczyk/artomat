@@ -37,7 +37,7 @@ const MediaGallery = ({
   const [totalRows, setTotalRows] = useState(0);
 
   // Kolejność wyjściowa jest deterministyczna (bez losowania), żeby zgadzała
-  // się z tym, co zapisze prerendering (react-snap) — losowanie dzieje się
+  // się z tym, co zapisze scripts/prerender.js - losowanie dzieje się
   // dopiero po zamontowaniu w przeglądarce (patrz efekt niżej), więc
   // pierwszy render zawsze jest identyczny z zapisanym HTML-em.
   const baseProjects = useMemo(() => {
@@ -57,8 +57,14 @@ const MediaGallery = ({
   // Losujemy raz, przy montowaniu (baseProjects ma stabilną referencję, więc
   // efekt nie odpala się ponownie przy "Pokaż kolejne realizacje" - kolejność
   // zmienia się między wejściami/odświeżeniami strony, nie w trakcie
-  // doładowywania kolejnych wierszy).
+  // doładowywania kolejnych wierszy). Pomijane pod window.PRERENDER: ten
+  // efekt i tak wykonuje się normalnie podczas prerenderingu (to prawdziwa
+  // przeglądarka, nie SSR), więc bez tej flagi zapisany HTML zawierałby
+  // losowo przetasowaną kolejność - niezgodną z deterministycznym stanem
+  // początkowym, od którego zaczyna hydratacja u każdego realnego
+  // odwiedzającego (przyczyna błędów hydratacji #418/#423/#425).
   useEffect(() => {
+    if (window.PRERENDER) return;
     setProjects(shuffleArray(baseProjects));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [baseProjects]);

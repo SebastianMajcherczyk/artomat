@@ -1,4 +1,3 @@
-import React, { Suspense } from "react";
 import { Element } from "react-scroll";
 import { Parallax } from "react-parallax";
 import { Helmet } from "react-helmet-async";
@@ -8,23 +7,13 @@ import SubpageLinks from "../SubpageLinks/SubpageLinks";
 import RegionalBanner from "../Banner/RegionalBanner";
 import FAQ from "../FAQ/FAQ";
 import { faqKrakowItems } from "../FAQ/faq-krakow-data";
-
-const ForWhomKrakow = React.lazy(() => import("../ForWhom/ForWhomKrakow"));
-const KrakowRealizacje = React.lazy(() => import("./KrakowRealizacje"));
-const Reviews = React.lazy(() => import("../Reviews/Reviews"));
-const TechnikaPreviewKrakow = React.lazy(
-  () => import("../Technika/TechnikaPreviewKrakow"),
-);
-const CenyPreview = React.lazy(() => import("../Ceny/CenyPreview"));
-const Inspiracje = React.lazy(() => import("../Inspiracje/Inspiracje"));
-const WallArtVisualizer = React.lazy(
-  () => import("../WallArtVisualizer/WallArtVisualizer"),
-);
-
-// Patrz HomePage.jsx - ten sam powód: placeholder musi być "wystarczająco
-// wysoki", żeby przeglądarka miała gdzie przywrócić zapamiętaną pozycję
-// scrolla zaraz po odświeżeniu strony, zanim te sekcje się doczytają.
-const sectionsFallback = <div style={{ minHeight: "900vh" }} />;
+import ForWhomKrakow from "../ForWhom/ForWhomKrakow";
+import KrakowRealizacje from "./KrakowRealizacje";
+import Reviews from "../Reviews/Reviews";
+import TechnikaPreviewKrakow from "../Technika/TechnikaPreviewKrakow";
+import CenyPreview from "../Ceny/CenyPreview";
+import Inspiracje from "../Inspiracje/Inspiracje";
+import WallArtVisualizer from "../WallArtVisualizer/WallArtVisualizer";
 
 const krakowIntroParagraph = (
   <strong>
@@ -126,7 +115,6 @@ export const DrukSciennyKrakow = () => {
             </Element>
           </Parallax>
 
-          <Suspense fallback={sectionsFallback}>
           <Parallax
             blur={0}
             bgImage={require("../../image22.jpg")}
@@ -260,7 +248,6 @@ export const DrukSciennyKrakow = () => {
           <Element name="kontakt" style={{ width: "100%" }}>
             <Footer />
           </Element>
-          </Suspense>
         </div>
       </div>
     </>

@@ -1,4 +1,3 @@
-import React, { Suspense } from "react";
 import { Element } from "react-scroll";
 import { Parallax } from "react-parallax";
 import { Helmet } from "react-helmet-async";
@@ -11,19 +10,10 @@ import TechnikaPreviewSlask from "../Technika/TechnikaPreviewSlask";
 import SlaskRealizacje from "./SlaskRealizacje";
 import FAQ from "../FAQ/FAQ";
 import { faqSlaskItems } from "../FAQ/faq-slask-data";
-
-const Reviews = React.lazy(() => import("../Reviews/Reviews"));
-const CenyPreviewSlask = React.lazy(() => import("../Ceny/CenyPreviewSlask"));
-const Inspiracje = React.lazy(() => import("../Inspiracje/Inspiracje"));
-const WallArtVisualizer = React.lazy(
-  () => import("../WallArtVisualizer/WallArtVisualizer"),
-);
-
-// Patrz HomePage.jsx / DrukSciennyKrakow.jsx - ten sam powód: placeholder
-// musi być "wystarczająco wysoki", żeby przeglądarka miała gdzie przywrócić
-// zapamiętaną pozycję scrolla zaraz po odświeżeniu strony, zanim te sekcje
-// się doczytają.
-const sectionsFallback = <div style={{ minHeight: "500vh" }} />;
+import Reviews from "../Reviews/Reviews";
+import CenyPreviewSlask from "../Ceny/CenyPreviewSlask";
+import Inspiracje from "../Inspiracje/Inspiracje";
+import WallArtVisualizer from "../WallArtVisualizer/WallArtVisualizer";
 
 const slaskIntroParagraph = (
   <strong>
@@ -130,7 +120,6 @@ export const DrukSciennySlask = () => {
             </Element>
           </Parallax>
 
-          <Suspense fallback={sectionsFallback}>
           <Parallax
             blur={0}
             bgImage={require("../../image22.jpg")}
@@ -264,7 +253,6 @@ export const DrukSciennySlask = () => {
           <Element name="kontakt" style={{ width: "100%" }}>
             <Footer />
           </Element>
-          </Suspense>
         </div>
       </div>
     </>

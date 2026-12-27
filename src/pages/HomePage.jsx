@@ -1,4 +1,4 @@
-import React, { Suspense, useEffect } from "react";
+import { useEffect } from "react";
 import { Element, scroller } from "react-scroll";
 import { useLocation } from "react-router-dom";
 import { Parallax } from "react-parallax";
@@ -7,31 +7,15 @@ import { Helmet } from "react-helmet-async";
 import { Banner } from "../components/Banner/Banner";
 import { Footer } from "../components/Footer/Footer";
 import SubpageLinks from "../components/SubpageLinks/SubpageLinks";
-
-const ForWhom = React.lazy(() => import("../components/ForWhom/ForWhom"));
-const Gallery = React.lazy(() => import("../components/Gallery/Gallery"));
-const Reviews = React.lazy(() => import("../components/Reviews/Reviews"));
-const TechnikaPreview = React.lazy(
-  () => import("../components/Technika/TechnikaPreview"),
-);
-const CenyPreview = React.lazy(() => import("../components/Ceny/CenyPreview"));
-const Inspiracje = React.lazy(
-  () => import("../components/Inspiracje/Inspiracje"),
-);
-const WallArtVisualizer = React.lazy(
-  () => import("../components/WallArtVisualizer/WallArtVisualizer"),
-);
+import ForWhom from "../components/ForWhom/ForWhom";
+import Gallery from "../components/Gallery/Gallery";
+import Reviews from "../components/Reviews/Reviews";
+import TechnikaPreview from "../components/Technika/TechnikaPreview";
+import CenyPreview from "../components/Ceny/CenyPreview";
+import Inspiracje from "../components/Inspiracje/Inspiracje";
+import WallArtVisualizer from "../components/WallArtVisualizer/WallArtVisualizer";
 
 const strength = 300;
-
-// Zastępuje domyślne "Loading...", które jest za krótkie - dopóki te
-// (dociągane asynchronicznie) sekcje się nie wczytają, dokument jest tak
-// niski, że przeglądarka nie ma fizycznie gdzie przywrócić zapamiętanej
-// pozycji scrolla po odświeżeniu strony (ląduje blisko góry, a dopiero po
-// doczytaniu sekcji "doskakuje" niżej - stąd widoczny błysk). Wysokość
-// przybliża typową długość tej części strony, żeby okno ładowania nie
-// skracało dokumentu aż tak drastycznie.
-const sectionsFallback = <div style={{ minHeight: "800vh" }} />;
 
 export default function HomePage() {
   const location = useLocation();
@@ -106,7 +90,6 @@ export default function HomePage() {
             </Element>
           </Parallax>
 
-          <Suspense fallback={sectionsFallback}>
           <Parallax
             blur={0}
             bgImage={require("../image22.jpg")}
@@ -225,7 +208,6 @@ export default function HomePage() {
           <Element name="kontakt" style={{ width: "100%" }}>
             <Footer />
           </Element>
-          </Suspense>
         </div>
       </div>
     </>

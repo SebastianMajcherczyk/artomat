@@ -33,7 +33,13 @@ const GalleryV2 = ({ projects, activeProject, onClose }) => {
   // przeglądarce, raz na wejście na stronę (nie przy "Pokaż kolejne").
   const [displayProjects, setDisplayProjects] = useState(projects);
 
+  // Pomijane pod window.PRERENDER - patrz analogiczny efekt i jego
+  // komentarz w MediaGallery.jsx (ten sam mechanizm/błąd, ta sama poprawka:
+  // bez tego zapisany podczas prerenderingu HTML zawierałby losowo
+  // przetasowaną kolejność, niezgodną z deterministycznym stanem
+  // początkowym hydratacji u realnego odwiedzającego).
   useEffect(() => {
+    if (window.PRERENDER) return;
     setDisplayProjects(shuffleArray(projects));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [projects]);

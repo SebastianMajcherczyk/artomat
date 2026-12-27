@@ -57,11 +57,9 @@ const higherPriceCases = [
     title: "Nietypowe powierzchnie",
     text: (
       <>
-        Druk na szkle, metalu, drewnie czy niektórych powłokach malarskich
-        może wymagać wcześniejszych testów przyczepności, zastosowania
-        odpowiedniego primera lub dodatkowego zabezpieczenia gotowego
-        nadruku. Więcej o tym, na jakich powierzchniach drukujemy, znajdziesz
-        na stronie o{" "}
+        {
+          "Druk na szkle, metalu, drewnie czy niektórych powłokach malarskich może wymagać wcześniejszych testów przyczepności, zastosowania odpowiedniego primera lub dodatkowego zabezpieczenia gotowego nadruku. Więcej o tym, na jakich powierzchniach drukujemy, znajdziesz na stronie o "
+        }
         <RouterLink to="/technika">technice druku ściennego</RouterLink>.
       </>
     ),
@@ -89,10 +87,9 @@ const priceFactors = [
     name: "Przygotowanie grafiki",
     text: (
       <>
-        Gotowy plik dobrej jakości możemy stosunkowo szybko przygotować do
-        druku. Jeśli projekt wymaga retuszu, rekonstrukcji, przygotowania
-        grafiki od podstaw lub bardziej rozbudowanych prac graficznych,
-        ustalamy ich zakres indywidualnie - zobacz, jak pomagamy{" "}
+        {
+          "Gotowy plik dobrej jakości możemy stosunkowo szybko przygotować do druku. Jeśli projekt wymaga retuszu, rekonstrukcji, przygotowania grafiki od podstaw lub bardziej rozbudowanych prac graficznych, ustalamy ich zakres indywidualnie - zobacz, jak pomagamy "
+        }
         <RouterLink to="/inspiracje">wybrać i przygotować grafikę</RouterLink>
         .
       </>

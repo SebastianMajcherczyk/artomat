@@ -136,11 +136,31 @@ function findChrome() {
 // więc robot dostaje ten sam dokument bez czekania na ich pobranie.
 const MEDIA_URL = /\.(mp4|webm|webp|jpe?g|png|gif|avif)(\?.*)?$/i;
 
+// Domeny GTM/GA4/Ads/Meta/CookieYes - druga, niezależna warstwa zabezpieczenia
+// obok window.PRERENDER poniżej. Samo window.PRERENDER już zapobiega temu, że
+// public/index.html w ogóle TWORZY te elementy <script>, więc w praktyce nic
+// tu nie powinno nawet próbować się połączyć - ale blokujemy to i tak na
+// wypadek nieprzewidzianego kodu/trzeciej strony, która próbowałaby się z
+// nimi połączyć niezależnie od naszych własnych warunków w index.html.
+const TRACKING_URL =
+  /(googletagmanager\.com|google-analytics\.com|analytics\.google\.com|googleadservices\.com|googlesyndication\.com|doubleclick\.net|google\.com\/ccm\/collect|connect\.facebook\.net|facebook\.com\/tr|cdn-cookieyes\.com)/i;
+
 async function renderRoute(browser, route) {
   const page = await browser.newPage();
   const jsErrors = [];
   page.on("pageerror", (error) => jsErrors.push(error.message));
   await page.route(MEDIA_URL, (req) => req.abort());
+  await page.route(TRACKING_URL, (req) => req.abort());
+
+  // Ustawione PRZED nawigacją (addInitScript biegnie przed jakimkolwiek
+  // skryptem strony, w tym naszymi inline <script> w <head>), żeby
+  // public/index.html mógł sam sprawdzić ten warunek i w ogóle NIE
+  // tworzyć elementów <script> dla GTM/CookieYes/Meta Pixel podczas
+  // prerenderingu - nie tylko zablokować im pobranie zasobu (to by
+  // zostawiło sam element <script> w DOM, zapisywany przez page.content()).
+  await page.addInitScript(() => {
+    window.PRERENDER = true;
+  });
 
   await page.goto(`http://localhost:${PORT}${route}`, {
     waitUntil: "networkidle",

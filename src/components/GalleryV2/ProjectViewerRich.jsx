@@ -256,7 +256,7 @@ const ProjectViewerRich = ({ project, onClose }) => {
               slajdu, bez podpisu, żeby nie dublować tego, co czytnik i tak
               znajdzie w treści aktualnego slajdu). */}
           <div className="pvr-counter" aria-hidden="true">
-            {activeIndex + 1} / {count}
+            {`${activeIndex + 1} / ${count}`}
           </div>
           <div className="pvr-sr-only" aria-live="polite" aria-atomic="true">
             {`Slajd ${activeIndex + 1} z ${count}`}

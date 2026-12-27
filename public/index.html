@@ -1,20 +1,99 @@
 <!doctype html>
 <html lang="pl">
   <head>
-    <!-- Google Tag Manager -->
+    <!-- Google Consent Mode v2 - default state. Must run before GTM, gtag.js
+         and any other Google tag, so every tag starts in a denied state
+         until CookieYes reports the real decision. wait_for_update holds
+         back the first measurement hit for up to this many ms, waiting for
+         an explicit consent update (e.g. a returning visitor's saved
+         choice) before falling back to these defaults - chosen from
+         observed CookieYes init time on production (~1.0-1.7s), with
+         margin for slower connections. -->
     <script>
-      (function (w, d, s, l, i) {
-        w[l] = w[l] || [];
-        w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
-        var f = d.getElementsByTagName(s)[0],
-          j = d.createElement(s),
-          dl = l != "dataLayer" ? "&l=" + l : "";
-        j.async = true;
-        j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
-        f.parentNode.insertBefore(j, f);
-      })(window, document, "script", "dataLayer", "GTM-KMXN8L7B");
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("consent", "default", {
+        ad_storage: "denied",
+        analytics_storage: "denied",
+        ad_user_data: "denied",
+        ad_personalization: "denied",
+        wait_for_update: 3000,
+      });
+
+      // Re-check consent-gated tags (currently: Meta Pixel below) every time
+      // CookieYes applies or changes a decision. CookieYes always reports
+      // this via a "cookie_consent_update" dataLayer push, so we wrap push
+      // once here, as early as possible - GTM's own snippet further down
+      // reuses this same dataLayer array/push rather than replacing it.
+      (function () {
+        var origPush = dataLayer.push.bind(dataLayer);
+        dataLayer.push = function () {
+          var result = origPush.apply(null, arguments);
+          for (var i = 0; i < arguments.length; i++) {
+            var entry = arguments[i];
+            if (
+              entry &&
+              entry.event === "cookie_consent_update" &&
+              typeof window.initMetaPixelIfConsented === "function"
+            ) {
+              window.initMetaPixelIfConsented();
+            }
+          }
+          return result;
+        };
+      })();
+    </script>
+    <!-- Google Tag Manager - skipped entirely when window.PRERENDER is set
+         (see scripts/prerender.js, addInitScript). GTM's own snippet
+         creates and inserts its <script src="gtm.js"> element itself, so
+         merely blocking that request at the network level (as we also do
+         below, defense-in-depth) is not enough - the now-permanently-
+         broken <script> element would still have been created and would
+         still end up saved into the static HTML by page.content(). Gating
+         the creation itself is the only way to keep prerendered output
+         identical to this source file. Real visitors never set this flag,
+         so GTM loads completely normally for them. -->
+    <script>
+      if (!window.PRERENDER) {
+        (function (w, d, s, l, i) {
+          w[l] = w[l] || [];
+          w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+          var f = d.getElementsByTagName(s)[0],
+            j = d.createElement(s),
+            dl = l != "dataLayer" ? "&l=" + l : "";
+          j.async = true;
+          j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
+          f.parentNode.insertBefore(j, f);
+        })(window, document, "script", "dataLayer", "GTM-KMXN8L7B");
+      }
     </script>
     <!-- End Google Tag Manager -->
+    <!-- Start cookieyes banner (moved as early as possible, right after
+         GTM, so CookieYes has the longest possible head start to report a
+         returning visitor's saved consent choice within wait_for_update
+         above, before gtag.js locks in the denied defaults). Also skipped
+         under window.PRERENDER, same reasoning as GTM above. -->
+    <script>
+      (function () {
+        var allowedHosts = ["loftprint.pl", "www.loftprint.pl"];
+
+        if (
+          !window.PRERENDER &&
+          allowedHosts.includes(window.location.hostname)
+        ) {
+          var script = document.createElement("script");
+          script.id = "cookieyes";
+          script.type = "text/javascript";
+          script.src =
+            "https://cdn-cookieyes.com/client_data/a592f5fd7d573d809633cf05/script.js";
+          script.async = true;
+          document.head.appendChild(script);
+        }
+      })();
+    </script>
+    <!-- End cookieyes banner -->
     <meta charset="utf-8" />
     <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
     <meta
@@ -39,112 +118,134 @@
       Learn how to configure a non-root public URL by running `npm run build`.
     -->
     <title>Druk ścienny - LOFTPRINT</title>
-    <!-- Google tag (gtag.js) -->
-    <script
-      async
-      src="https://www.googletagmanager.com/gtag/js?id=G-1C6KYTTXV3"
-    ></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      gtag("js", new Date());
-
-      gtag("config", "G-1C6KYTTXV3");
-    </script>
-    <!-- Meta Pixel Code -->
+    <!-- Meta Pixel Code - gated on CookieYes "advertisement" category
+         consent. Reads the cookieyes-consent cookie directly (plain-text
+         format: "...,advertisement:yes/no,...") rather than depending on
+         a CookieYes JS API, so this has no dependency on CookieYes's own
+         internal API surface. window.initMetaPixelIfConsented is called
+         once immediately below (covers: no decision yet -> no-op;
+         previously-granted returning visitor -> fires right away) and
+         again from the dataLayer "cookie_consent_update" hook above every
+         time the decision changes (covers: fresh accept, fresh reject,
+         revoking a previously-granted ad consent, and re-granting it
+         later in the same page life). Besides our own gating (not calling
+         fbq at all pre-consent), we also call Meta's own fbq('consent',
+         'grant'/'revoke') API once the library is loaded, since that is
+         the documented mechanism for telling an already-loaded library to
+         actually stop/resume itself, rather than relying solely on our
+         app-level flag. The noscript pixel fallback was removed: it
+         cannot be gated at all (no JS = no consent banner either), so it
+         would always have fired regardless of consent. Also skipped
+         entirely under window.PRERENDER (see scripts/prerender.js), same
+         reasoning as GTM above. -->
     <script>
       (function () {
         var allowedHosts = ["loftprint.pl", "www.loftprint.pl"];
 
-        if (!allowedHosts.includes(window.location.hostname)) {
+        if (
+          window.PRERENDER ||
+          !allowedHosts.includes(window.location.hostname)
+        ) {
           return;
         }
 
-        !(function (f, b, e, v, n, t, s) {
-          if (f.fbq) return;
-          n = f.fbq = function () {
-            n.callMethod
-              ? n.callMethod.apply(n, arguments)
-              : n.queue.push(arguments);
-          };
-          if (!f._fbq) f._fbq = n;
-          n.push = n;
-          n.loaded = true;
-          n.version = "2.0";
-          n.queue = [];
-          t = b.createElement(e);
-          t.async = true;
-          t.src = v;
-          s = b.getElementsByTagName(e)[0];
-          s.parentNode.insertBefore(t, s);
-        })(
-          window,
-          document,
-          "script",
-          "https://connect.facebook.net/en_US/fbevents.js",
-        );
+        window.__metaPixelLoaded = false;
+        window.__metaPixelLibraryInitialized = false;
 
-        fbq("init", "903704121216788");
-        fbq("track", "PageView");
-      })();
-    </script>
-    <noscript
-      ><img
-        height="1"
-        width="1"
-        style="display: none"
-        src="https://www.facebook.com/tr?id=903704121216788&ev=PageView&noscript=1"
-    /></noscript>
-    <!-- End Meta Pixel Code -->
-    <!-- Google tag (gtag.js) -->
-    <script
-      async
-      src="https://www.googletagmanager.com/gtag/js?id=AW-11464321751"
-    ></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      gtag("js", new Date());
+        function getCookieyesAdvertisementConsent() {
+          var match = document.cookie.match(/(?:^|; )cookieyes-consent=([^;]*)/);
+          if (!match) return false;
+          var raw = decodeURIComponent(match[1]);
+          return /(^|,)advertisement:yes(,|$)/.test(raw);
+        }
 
-      gtag("config", "AW-11464321751");
-    </script>
-    <!-- Event snippet for Website phone connection conversion page
-In your html page, add the snippet and call gtag_report_conversion when someone clicks on the chosen link or button. -->
-    <script>
-      function gtag_report_conversion(url) {
-        var callback = function () {
-          if (typeof url != "undefined") {
-            window.location = url;
+        function clearMetaCookies() {
+          // JS cannot read the Domain attribute an existing cookie was set
+          // with, so to actually remove it we must guess-and-retry every
+          // domain fbevents.js plausibly used (it sets _fbp/_fbc on the
+          // registrable domain, e.g. ".loftprint.pl", not just the exact
+          // hostname) - a bare "path=/" clear without a matching domain
+          // silently does nothing.
+          var bare = window.location.hostname.replace(/^www\./, "");
+          var domains = [
+            null,
+            window.location.hostname,
+            "." + window.location.hostname,
+            bare,
+            "." + bare,
+          ];
+          ["_fbp", "_fbc"].forEach(function (name) {
+            domains.forEach(function (domain) {
+              var str = name + "=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/";
+              if (domain) str += "; domain=" + domain;
+              document.cookie = str;
+            });
+          });
+        }
+
+        function loadMetaPixelLibrary() {
+          !(function (f, b, e, v, n, t, s) {
+            if (f.fbq) return;
+            n = f.fbq = function () {
+              n.callMethod
+                ? n.callMethod.apply(n, arguments)
+                : n.queue.push(arguments);
+            };
+            if (!f._fbq) f._fbq = n;
+            n.push = n;
+            n.loaded = true;
+            n.version = "2.0";
+            n.queue = [];
+            t = b.createElement(e);
+            t.async = true;
+            t.src = v;
+            s = b.getElementsByTagName(e)[0];
+            s.parentNode.insertBefore(t, s);
+          })(
+            window,
+            document,
+            "script",
+            "https://connect.facebook.net/en_US/fbevents.js",
+          );
+        }
+
+        window.initMetaPixelIfConsented = function () {
+          var consented = getCookieyesAdvertisementConsent();
+          if (consented) {
+            if (!window.__metaPixelLibraryInitialized) {
+              // First grant in this page life: load the library, init this
+              // one pixel ID, and fire PageView exactly once.
+              loadMetaPixelLibrary();
+              fbq("init", "903704121216788");
+              fbq("consent", "grant");
+              fbq("track", "PageView");
+              window.__metaPixelLoaded = true;
+              window.__metaPixelLibraryInitialized = true;
+            } else if (!window.__metaPixelLoaded) {
+              // Re-granting consent after an earlier revoke, same page
+              // life: tell the already-loaded library to resume. Do not
+              // re-init the pixel ID or re-fire PageView.
+              fbq("consent", "grant");
+              window.__metaPixelLoaded = true;
+            }
+          } else if (window.__metaPixelLoaded) {
+            // Consent withdrawn after being granted earlier in this same
+            // page life: tell the already-loaded library itself to stop
+            // (not just our own gating below), then clear what we can. We
+            // deliberately do not re-fire PageView if consent is granted
+            // again later in this same page life (avoids a double
+            // PageView from rapid accept/reject/accept toggling) - see
+            // the re-grant branch above.
+            fbq("consent", "revoke");
+            window.__metaPixelLoaded = false;
+            clearMetaCookies();
           }
         };
-        gtag("event", "conversion", {
-          send_to: "AW-11464321751/ccpTCK_WhuQZENfVztoq",
-          event_callback: callback,
-        });
-        return false;
-      }
-    </script>
-    <!-- Start cookieyes banner -->
-    <script>
-      (function () {
-        var allowedHosts = ["loftprint.pl", "www.loftprint.pl"];
 
-        if (allowedHosts.includes(window.location.hostname)) {
-          var script = document.createElement("script");
-          script.id = "cookieyes";
-          script.type = "text/javascript";
-          script.src =
-            "https://cdn-cookieyes.com/client_data/a592f5fd7d573d809633cf05/script.js";
-          script.async = true;
-          document.head.appendChild(script);
-        }
+        window.initMetaPixelIfConsented();
       })();
     </script>
-    <!-- End cookieyes banner -->
+    <!-- End Meta Pixel Code -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",

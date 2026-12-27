@@ -1,5 +1,4 @@
-import { useRef, useEffect, useState } from "react";
-import { fabric } from "fabric";
+import { useRef, useEffect, useState, useCallback } from "react";
 import "./WallArtVisualizer.css";
 import { LeftSideMotionDiv } from "../Styled/StyledMotionDiv";
 import { AnimatedH2, AnimatedH3 } from "../Styled/StyledHeader";
@@ -11,10 +10,51 @@ const WallArtVisualizer = () => {
   const designImageRef = useRef(null);
   const addedDesignImageRef = useRef(null);
   const resizeDebounceRef = useRef(null);
+  const fabricLoadRef = useRef(null);
   const [wallImageURL, setWallImageURL] = useState("");
   const [designImageURL, setDesignImageURL] = useState("");
   const [fabricCanvas, setFabricCanvas] = useState(null);
+  // Biblioteka fabric.js (~90KB gzip) jest doładowywana dopiero po
+  // hydratacji - sekcja zbliżająca się do viewportu (IntersectionObserver)
+  // lub pierwsza interakcja użytkownika uruchamiają loadFabric(). Dzięki
+  // temu komponent może być importowany eagerly (bez React.lazy/Suspense,
+  // który przy tym prerenderingu zawsze powodował błędy hydratacji
+  // #418/#423 - patrz Reviews.jsx), a ciężki kod biblioteki nadal trafia do
+  // osobnego chunka i nie obciąża main.js na stronach bez wizualizatora.
+  const [fabricModule, setFabricModule] = useState(null);
   const [sectionRef, isSectionVisible] = useSectionReveal();
+
+  const loadFabric = useCallback(() => {
+    if (window.PRERENDER) return Promise.resolve(null);
+    if (!fabricLoadRef.current) {
+      fabricLoadRef.current = import("fabric").then((mod) => {
+        setFabricModule(mod);
+        return mod;
+      });
+    }
+    return fabricLoadRef.current;
+  }, []);
+
+  useEffect(() => {
+    if (window.PRERENDER) return undefined;
+    const node = sectionRef.current;
+    if (!node || typeof IntersectionObserver === "undefined") {
+      loadFabric();
+      return undefined;
+    }
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          loadFabric();
+          io.disconnect();
+        }
+      },
+      { rootMargin: "600px 0px" },
+    );
+    io.observe(node);
+    return () => io.disconnect();
+  }, [loadFabric, sectionRef]);
 
   const getInitialCanvasSize = () => {
     const viewportWidth = window.innerWidth;
@@ -27,6 +67,7 @@ const WallArtVisualizer = () => {
   };
 
   const openFileInput = (inputId) => {
+    loadFabric();
     const input = document.getElementById(inputId);
     if (input) {
       input.click();
@@ -140,7 +181,8 @@ const WallArtVisualizer = () => {
   }, [fabricCanvas]);
 
   useEffect(() => {
-    if (!canvasRef.current) return;
+    if (!canvasRef.current || !fabricModule) return;
+    const { fabric } = fabricModule;
 
     if (!fabricCanvas) {
       const newCanvas = new fabric.Canvas(canvasRef.current, {
@@ -153,10 +195,11 @@ const WallArtVisualizer = () => {
       fabricCanvas.setHeight(canvasSize.height);
       fabricCanvas.renderAll();
     }
-  }, [canvasSize, fabricCanvas]);
+  }, [canvasSize, fabricCanvas, fabricModule]);
 
   useEffect(() => {
-    if (!fabricCanvas) return;
+    if (!fabricCanvas || !fabricModule) return;
+    const { fabric } = fabricModule;
     const { width: maxWidth, height: maxHeight } = getInitialCanvasSize();
 
     if (wallImageURL) {
@@ -214,7 +257,7 @@ const WallArtVisualizer = () => {
         fabricCanvas.renderAll();
       });
     }
-  }, [canvasSize, wallImageURL, designImageURL, fabricCanvas]);
+  }, [canvasSize, wallImageURL, designImageURL, fabricCanvas, fabricModule]);
 
   const saveCanvasAsImage = () => {
     if (canvasRef.current) {

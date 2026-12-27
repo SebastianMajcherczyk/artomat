@@ -99,18 +99,18 @@ export const Banner = () => {
             hidden: { opacity: 0 },
           }}
         >
-          Naszą specjalnością jest{" "}
+          {"Naszą specjalnością jest "}
           <strong>
             druk ścienny, czyli murale wykonywane przez precyzyjną maszynę.
-          </strong>{" "}
-          To czerpiący z najnowszej technologii proces przenoszenia obrazów
-          bezpośrednio na wybraną powierzchnię.{" "}
+          </strong>
+          {
+            " To czerpiący z najnowszej technologii proces przenoszenia obrazów bezpośrednio na wybraną powierzchnię. "
+          }
           <strong>
             Drukarka naścienna wykorzystuje dedykowane atramenty utwardzane za
             pomocą promieni UV.
-          </strong>{" "}
-          Nadruk zachowuje każdy detal, z nasyconymi kolorami i wysoką
-          rozdzielczością.
+          </strong>
+          {" Nadruk zachowuje każdy detal, z nasyconymi kolorami i wysoką rozdzielczością."}
         </motion.p>
 
         <motion.p
@@ -124,14 +124,14 @@ export const Banner = () => {
             hidden: { opacity: 0 },
           }}
         >
-          Naszą metodę można porównać do odbijania obrazu na papierze za
-          pomocą klasycznej drukarki atramentowej. Z tą różnicą, że tutaj{" "}
+          {
+            "Naszą metodę można porównać do odbijania obrazu na papierze za pomocą klasycznej drukarki atramentowej. Z tą różnicą, że tutaj "
+          }
           <strong>
             główną rolę odgrywa maszyna pracująca pionowo na różnych podłożach
             - betonie, metalu, szkle, plastiku, drewnie lub cegle.
-          </strong>{" "}
-          Rozmiar drukarki pozwala na pokrywanie zarówno dużych powierzchni,
-          jak i mniejszych pomieszczeń.
+          </strong>
+          {" Rozmiar drukarki pozwala na pokrywanie zarówno dużych powierzchni, jak i mniejszych pomieszczeń."}
         </motion.p>
 
         <motion.p

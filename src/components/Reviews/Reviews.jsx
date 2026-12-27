@@ -45,7 +45,15 @@ const Reviews = () => {
     return x;
   };
 
+  // Pomijane pod window.PRERENDER: ten efekt i tak wykonuje się normalnie
+  // podczas prerenderingu (to prawdziwa przeglądarka, nie SSR), więc bez tej
+  // flagi zapisany HTML zawierałby liczbę kart dopasowaną do viewportu
+  // prerenderera (domyślnie 1280px -> 4 karty) zamiast deterministycznego
+  // stanu początkowego (visibleCount=1), od którego zaczyna hydratacja u
+  // każdego realnego odwiedzającego (przyczyna błędów hydratacji #418/#423).
   useEffect(() => {
+    if (window.PRERENDER) return undefined;
+
     const measure = () => {
       const viewportWidth = viewportRef.current?.clientWidth || 0;
       const count = computeVisibleCount(window.innerWidth);

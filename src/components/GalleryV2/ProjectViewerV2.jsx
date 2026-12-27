@@ -149,7 +149,7 @@ const ProjectViewerV2 = ({ project, onClose }) => {
 
       {count > 1 && (
         <div className="pv2-counter">
-          {activeIndex + 1} / {count}
+          {`${activeIndex + 1} / ${count}`}
         </div>
       )}
 

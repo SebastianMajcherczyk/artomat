@@ -101,7 +101,7 @@ const faqItems = [
           oryginale.
         </p>
         <p>
-          W takich przypadkach można zastosować tzw.{" "}
+          {"W takich przypadkach można zastosować tzw. "}
           <strong>kreatywny upscaling</strong>, w którym sztuczna
           inteligencja samodzielnie generuje brakujące detale. Pozwala to
           uzyskać atrakcyjny obraz nawet z materiału bardzo niskiej jakości,
@@ -233,10 +233,9 @@ const GrafikaNaSciane = () => {
           uda się poprawić w sposób wierny oryginałowi.
         </p>
         <p>
-          Istnieją jednak narzędzia AI, które potrafią stworzyć atrakcyjny,
-          szczegółowy obraz nawet na podstawie fotografii o bardzo niskiej
-          jakości. Jak to możliwe? Zamiast jedynie wyostrzać i powiększać
-          istniejące elementy, sztuczna inteligencja może{" "}
+          {
+            "Istnieją jednak narzędzia AI, które potrafią stworzyć atrakcyjny, szczegółowy obraz nawet na podstawie fotografii o bardzo niskiej jakości. Jak to możliwe? Zamiast jedynie wyostrzać i powiększać istniejące elementy, sztuczna inteligencja może "
+          }
           <strong>
             generować nowe szczegóły, których nie da się rozpoznać na
             zdjęciu źródłowym
@@ -252,9 +251,9 @@ const GrafikaNaSciane = () => {
           tam nie było.
         </p>
         <p>
-          Jeżeli zależy nam przede wszystkim na uzyskaniu efektownej grafiki
-          dekoracyjnej, takie podejście może przynieść znakomite rezultaty.
-          Trzeba jednak pamiętać, że{" "}
+          {
+            "Jeżeli zależy nam przede wszystkim na uzyskaniu efektownej grafiki dekoracyjnej, takie podejście może przynieść znakomite rezultaty. Trzeba jednak pamiętać, że "
+          }
           <strong>
             otrzymujemy wówczas częściowo nowy obraz, a nie wiernie
             odtworzone zdjęcie
@@ -356,8 +355,8 @@ const GrafikaNaSciane = () => {
             <li key={bank.name}>
               <a href={bank.url} target="_blank" rel="noreferrer">
                 {bank.name}
-              </a>{" "}
-              – {bank.text}
+              </a>
+              {` – ${bank.text}`}
             </li>
           ))}
         </ul>
@@ -569,7 +568,7 @@ const GrafikaNaSciane = () => {
           dobrze sprawdzi się na dużej ścianie.
         </p>
         <p>
-          Przygotowując projekt do{" "}
+          {"Przygotowując projekt do "}
           <RouterLink to="/technika">druku ściennego</RouterLink>, zwracamy
           uwagę między innymi na jego proporcje, rozdzielczość, kolorystykę,
           rozmieszczenie ważnych elementów oraz rodzaj podłoża.
@@ -649,7 +648,8 @@ const GrafikaNaSciane = () => {
         <ol className="gs-steps">
           {wspolpracaSteps.map((step) => (
             <li key={step.title}>
-              <strong>{step.title}</strong> {step.text}
+              <strong>{step.title}</strong>
+              {` ${step.text}`}
             </li>
           ))}
         </ol>

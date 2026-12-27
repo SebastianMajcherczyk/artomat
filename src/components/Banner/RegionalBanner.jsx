@@ -21,29 +21,32 @@ const subtitle = "Metamorfoza ścian w Twojej firmie, szkole lub obiekcie sporto
 
 const sharedParagraphs = [
   <>
-    Naszą specjalnością jest{" "}
+    {"Naszą specjalnością jest "}
     <strong>
       druk ścienny UV, czyli murale wykonywane przez precyzyjną drukarkę
       naścienną bezpośrednio na tynku.
-    </strong>{" "}
-    To nowoczesny proces przenoszenia obrazu na ścianę w biurach, siłowniach,
-    szkołach czy korytarzach obiektów sportowych.{" "}
+    </strong>
+    {
+      " To nowoczesny proces przenoszenia obrazu na ścianę w biurach, siłowniach, szkołach czy korytarzach obiektów sportowych. "
+    }
     <strong>
       Używamy dedykowanych atramentów utwardzanych promieniami UV,
-    </strong>{" "}
-    dzięki czemu nadruk jest trwały, odporny na światło i zachowuje pełnię
-    kolorów oraz detali.
+    </strong>
+    {
+      " dzięki czemu nadruk jest trwały, odporny na światło i zachowuje pełnię kolorów oraz detali."
+    }
   </>,
   <>
-    Technicznie można to porównać do pracy klasycznej drukarki atramentowej,
-    z tą różnicą, że tutaj{" "}
+    {
+      "Technicznie można to porównać do pracy klasycznej drukarki atramentowej, z tą różnicą, że tutaj "
+    }
     <strong>
       maszyna pracuje pionowo bezpośrednio przy ścianie – na betonie, cegle,
       metalu, drewnie czy szkle.
-    </strong>{" "}
-    Dzięki temu możemy realizować zarówno duże murale w halach i na
-    korytarzach, jak i bardziej kameralne projekty w mniejszych
-    pomieszczeniach.
+    </strong>
+    {
+      " Dzięki temu możemy realizować zarówno duże murale w halach i na korytarzach, jak i bardziej kameralne projekty w mniejszych pomieszczeniach."
+    }
   </>,
   <>
     Nadruki ścienne dają większą swobodę niż tapety czy naklejki – pod
@@ -52,9 +55,9 @@ const sharedParagraphs = [
     odklejające się brzegi.
   </>,
   <>
-    Jeśli zależy Ci na mocnej identyfikacji wizualnej w biurze, chcesz
-    wyróżnić swoją siłownię lub klub, albo szukasz pomysłu na nowoczesną
-    dekorację ścian w szkole czy obiekcie sportowym –{" "}
+    {
+      "Jeśli zależy Ci na mocnej identyfikacji wizualnej w biurze, chcesz wyróżnić swoją siłownię lub klub, albo szukasz pomysłu na nowoczesną dekorację ścian w szkole czy obiekcie sportowym – "
+    }
     <strong>
       druk ścienny to praktyczny sposób na efekt „wow” bez uciążliwego
       remontu.
